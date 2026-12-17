@@ -1,0 +1,82 @@
+{
+ "check": "P6 stratified PI",
+ "seed": 20260911,
+ "replicates": 20000,
+ "theta": 0.525,
+ "registered_rule": "min 2 per non-empty cell, remainder proportional to cell hours, largest remainder first; random.Random(seed).sample over segments sorted by name",
+ "strata": "view x daynight x occupancy(ai_frames==0); no clock stratum in the registered rule",
+ "draw_reproduced": true,
+ "verify_quota": {
+  "A|day|motion": 2,
+  "A|night|motion": 0,
+  "B|night|motion": 2,
+  "B|day|motion": 2,
+  "B|day|nomotion": 2
+ },
+ "verify_cell_sizes": {
+  "A|day|motion": 14,
+  "A|night|motion": 2,
+  "B|night|motion": 83,
+  "B|day|motion": 17,
+  "B|day|nomotion": 35
+ },
+ "observed": 1.7538,
+ "universes": {
+  "conditional": {
+   "pi95": [
+    0.0,
+    1.8920845641793307
+   ],
+   "p_rate_ge_observed_pct": 3.64,
+   "p_rate_zero_pct": 54.065,
+   "observed_in_PI": "IN"
+  },
+  "unconditional": {
+   "pi95": [
+    0.0,
+    2.250728986117278
+   ],
+   "p_rate_ge_observed_pct": 5.915,
+   "p_rate_zero_pct": 43.925,
+   "observed_in_PI": "IN"
+  }
+ },
+ "simple_pi95_for_comparison": [
+  0.0,
+  2.2812749778364387
+ ],
+ "primary": "conditional",
+ "observed_in_primary_PI": "IN",
+ "provenance": [
+  {
+   "file": "01_Measurement/analysis/e12/A1_FALL_BY_SEGMENT.json",
+   "sha256": "84a6f7e8bd171e2599dcaa594756c77eb04298467669e3f54078ebf6ca0e3743",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/ops/samples/verify_sample_4h.list",
+   "sha256": "e5d2e9e6ee11db6611f1e46f32e36b8945eaf963f3d849d62f97d7464f3cb4da",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/ops/samples/sweep_sample_12h.list",
+   "sha256": "871f7f71a73574724a9c613622d4b04323ffe7c457b4e445f8a294cb47b18baa",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/ops/samples/verify_sample_4h.meta.json",
+   "sha256": "3a939d385834c0b97f57f1ba77e9976eb959e81226b8cd05b6586f8ff3c5afdf",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/analysis/tier0/manifest_rows_closed.csv",
+   "sha256": "b67ae5ba028979d2acb7d72fda489758787c3e2da4adafac9629ba0aba3e7a6f",
+   "links_md": "matches LINKS.md"
+  },
+  {
+   "file": "01_Measurement/analysis/fov_segments.csv",
+   "sha256": "6f462149f776806ddc84c62c5b22a36f78910232669b696a924c0856de0f1892",
+   "links_md": "matches LINKS.md"
+  }
+ ]
+}

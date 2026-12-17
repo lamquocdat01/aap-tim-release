@@ -1,0 +1,213 @@
+{
+ "check": "P7 decision map",
+ "rule": "JCGM 106:2012 8.3.2 guarded acceptance; 3.3.11 guard band",
+ "rows": [
+  {
+   "theta": 0.3,
+   "far": null,
+   "far_status": "not identified from the A1 record (below recorded threshold 0.45)",
+   "min_budget_accepted": null,
+   "guard_band_w": null,
+   "cov_CS95": [
+    0.041384,
+    0.41299279999999994
+   ],
+   "max_requirement_accepted": 0.041384,
+   "requirements_indeterminate": [
+    0.041384,
+    0.41299279999999994
+   ],
+   "min_requirement_rejected_above": 0.41299279999999994
+  },
+  {
+   "theta": 0.375,
+   "far": null,
+   "far_status": "not identified from the A1 record (below recorded threshold 0.45)",
+   "min_budget_accepted": null,
+   "guard_band_w": null,
+   "cov_CS95": [
+    0.03036,
+    0.33858479999999996
+   ],
+   "max_requirement_accepted": 0.03036,
+   "requirements_indeterminate": [
+    0.03036,
+    0.33858479999999996
+   ],
+   "min_requirement_rejected_above": 0.33858479999999996
+  },
+  {
+   "theta": 0.45,
+   "far": {
+    "rate": 1.0838159611684237,
+    "ci95": [
+     0.4782,
+     1.8114
+    ],
+    "alerts": 91,
+    "hours": 83.96259444444435,
+    "source": "Table I (generated_counts far_fallchecker_pooled_ci, KI-alpha1)"
+   },
+   "far_status": "identified (A1)",
+   "min_budget_accepted": 1.8114,
+   "guard_band_w": 0.7275840388315762,
+   "cov_CS95": [
+    0.012952,
+    0.19845919999999997
+   ],
+   "max_requirement_accepted": 0.012952,
+   "requirements_indeterminate": [
+    0.012952,
+    0.19845919999999997
+   ],
+   "min_requirement_rejected_above": 0.19845919999999997
+  },
+  {
+   "theta": 0.525,
+   "far": {
+    "rate": 0.5240428823231938,
+    "ci95": [
+     0.2512085757557011,
+     0.8435723061070054
+    ],
+    "alerts": 44,
+    "hours": 83.96259444444435,
+    "source": "E12 axis A1"
+   },
+   "far_status": "identified (A1)",
+   "min_budget_accepted": 0.8435723061070054,
+   "guard_band_w": 0.31952942378381155,
+   "cov_CS95": [
+    0.004952,
+    0.11643999999999999
+   ],
+   "max_requirement_accepted": 0.004952,
+   "requirements_indeterminate": [
+    0.004952,
+    0.11643999999999999
+   ],
+   "min_requirement_rejected_above": 0.11643999999999999
+  },
+  {
+   "theta": 0.6,
+   "far": {
+    "rate": 0.17865098261017973,
+    "ci95": [
+     0.059642573982636934,
+     0.3311207590181304
+    ],
+    "alerts": 15,
+    "hours": 83.96259444444435,
+    "source": "E12 axis A1"
+   },
+   "far_status": "identified (A1)",
+   "min_budget_accepted": 0.3311207590181304,
+   "guard_band_w": 0.15246977640795065,
+   "cov_CS95": [
+    0.000184,
+    0.03924879999999999
+   ],
+   "max_requirement_accepted": 0.000184,
+   "requirements_indeterminate": [
+    0.000184,
+    0.03924879999999999
+   ],
+   "min_requirement_rejected_above": 0.03924879999999999
+  }
+ ],
+ "examples": {
+  "B=1.0/h, c*=0.05": [
+   {
+    "theta": 0.3,
+    "far": "FAR not identified",
+    "coverage": "indeterminate"
+   },
+   {
+    "theta": 0.375,
+    "far": "FAR not identified",
+    "coverage": "indeterminate"
+   },
+   {
+    "theta": 0.45,
+    "far": "indeterminate",
+    "coverage": "indeterminate"
+   },
+   {
+    "theta": 0.525,
+    "far": "accept",
+    "coverage": "indeterminate"
+   },
+   {
+    "theta": 0.6,
+    "far": "accept",
+    "coverage": "reject"
+   }
+  ],
+  "B=0.5240/h (v5 demonstration), c*=0.10": [
+   {
+    "theta": 0.3,
+    "far": "FAR not identified",
+    "coverage": "indeterminate"
+   },
+   {
+    "theta": 0.375,
+    "far": "FAR not identified",
+    "coverage": "indeterminate"
+   },
+   {
+    "theta": 0.45,
+    "far": "indeterminate",
+    "coverage": "indeterminate"
+   },
+   {
+    "theta": 0.525,
+    "far": "indeterminate",
+    "coverage": "indeterminate"
+   },
+   {
+    "theta": 0.6,
+    "far": "accept",
+    "coverage": "reject"
+   }
+  ],
+  "B=2.0/h, c*=0.01": [
+   {
+    "theta": 0.3,
+    "far": "FAR not identified",
+    "coverage": "accept"
+   },
+   {
+    "theta": 0.375,
+    "far": "FAR not identified",
+    "coverage": "accept"
+   },
+   {
+    "theta": 0.45,
+    "far": "accept",
+    "coverage": "accept"
+   },
+   {
+    "theta": 0.525,
+    "far": "accept",
+    "coverage": "indeterminate"
+   },
+   {
+    "theta": 0.6,
+    "far": "accept",
+    "coverage": "indeterminate"
+   }
+  ]
+ },
+ "provenance": [
+  {
+   "file": "01_Measurement/analysis/e12/E12_COST_AXIS.json",
+   "sha256": "38f2b9196c329abf448f3464dd3767f430cb0f23a34b1dcca22dffc4c5662972",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/generated_counts.json",
+   "sha256": "f3909e378a2234901db22b54ad6a20694e42ccad321ce694cd2437e323b79a3c",
+   "links_md": "matches LINKS.md"
+  }
+ ]
+}

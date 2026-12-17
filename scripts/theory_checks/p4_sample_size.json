@@ -1,0 +1,131 @@
+{
+ "check": "P4 sample size",
+ "z": 1.959963984540054,
+ "precision": [
+  {
+   "w": 0.05,
+   "wilson_p0.5": 381,
+   "wald_p0.5": 385,
+   "wilson_p0.8": 245,
+   "wald_p0.8": 246,
+   "wilson_p0.9": 141,
+   "wald_p0.9": 139,
+   "closed_form_p0.5": 381
+  },
+  {
+   "w": 0.1,
+   "wilson_p0.5": 93,
+   "wald_p0.5": 97,
+   "wilson_p0.8": 60,
+   "wald_p0.8": 62,
+   "wilson_p0.9": 37,
+   "wald_p0.9": 35,
+   "closed_form_p0.5": 93
+  },
+  {
+   "w": 0.2,
+   "wilson_p0.5": 21,
+   "wald_p0.5": 25,
+   "wilson_p0.8": 14,
+   "wald_p0.8": 16,
+   "wilson_p0.9": 10,
+   "wald_p0.9": 9,
+   "closed_form_p0.5": 21
+  },
+  {
+   "w": 0.3,
+   "wilson_p0.5": 7,
+   "wald_p0.5": 11,
+   "wilson_p0.8": 5,
+   "wald_p0.8": 7,
+   "wilson_p0.9": 4,
+   "wald_p0.9": 4,
+   "closed_form_p0.5": 7
+  }
+ ],
+ "certification": [
+  {
+   "eps": 0.05,
+   "exact_two_sided95": 72,
+   "exact_one_sided95": 59,
+   "rule_of_three": 60
+  },
+  {
+   "eps": 0.1,
+   "exact_two_sided95": 36,
+   "exact_one_sided95": 29,
+   "rule_of_three": 30
+  },
+  {
+   "eps": 0.2,
+   "exact_two_sided95": 17,
+   "exact_one_sided95": 14,
+   "rule_of_three": 15
+  }
+ ],
+ "time": [
+  {
+   "target": "w=0.20 @p=0.5 (Wilson)",
+   "N": 21,
+   "expected_years_lambda0.5": 42.0,
+   "T95_years_lambda0.5": 58.12403768086802,
+   "expected_years_lambda1": 21.0,
+   "T95_years_lambda1": 29.06201884043401,
+   "expected_years_lambda3": 7.0,
+   "T95_years_lambda3": 9.687339613478004
+  },
+  {
+   "target": "w=0.10 @p=0.5 (Wilson)",
+   "N": 93,
+   "expected_years_lambda0.5": 186.0,
+   "T95_years_lambda0.5": 218.82049065975576,
+   "expected_years_lambda1": 93.0,
+   "T95_years_lambda1": 109.41024532987788,
+   "expected_years_lambda3": 31.0,
+   "T95_years_lambda3": 36.47008177662596
+  },
+  {
+   "target": "eps=0.10, 0 miss (two-sided)",
+   "N": 36,
+   "expected_years_lambda0.5": 72.0,
+   "T95_years_lambda0.5": 92.80827038310771,
+   "expected_years_lambda1": 36.0,
+   "T95_years_lambda1": 46.404135191553856,
+   "expected_years_lambda3": 12.0,
+   "T95_years_lambda3": 15.468045063851285
+  },
+  {
+   "target": "eps=0.05, 0 miss (two-sided)",
+   "N": 72,
+   "expected_years_lambda0.5": 144.0,
+   "T95_years_lambda0.5": 173.00405909424492,
+   "expected_years_lambda1": 72.0,
+   "T95_years_lambda1": 86.50202954712246,
+   "expected_years_lambda3": 24.0,
+   "T95_years_lambda3": 28.83400984904082
+  }
+ ],
+ "lambda_grid_per_person_year": [
+  0.5,
+  1.0,
+  3.0
+ ],
+ "lambda_status": "PARAMETER -- sources in INCIDENCE_SOURCES.md; not for print until author decides",
+ "corpus_hours": 83.9626,
+ "corpus_years": 0.009578211270819073,
+ "expected_site_falls_in_corpus": {
+  "lambda0.5": 0.004789105635409537,
+  "lambda1": 0.009578211270819073,
+  "lambda3": 0.02873463381245722
+ },
+ "draft_table_check": {
+  "wald_matches_draft": true
+ },
+ "provenance": [
+  {
+   "file": "01_Measurement/generated_counts.json",
+   "sha256": "f3909e378a2234901db22b54ad6a20694e42ccad321ce694cd2437e323b79a3c",
+   "links_md": "matches LINKS.md"
+  }
+ ]
+}

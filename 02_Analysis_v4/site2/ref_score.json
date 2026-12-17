@@ -1,0 +1,52 @@
+{
+ "ref": {
+  "arch": "torchvision.models.detection.fasterrcnn_resnet50_fpn_v2",
+  "weights": "COCO_V1",
+  "file": "fasterrcnn_resnet50_fpn_v2_coco-dd69338a.pth",
+  "sha256": "dd69338a24b8d7381807e247652bdc356325bcbaf1cd3e092e00e0a1a58706bf",
+  "min_size": 480,
+  "max_size": 864,
+  "person_label": 1,
+  "score_thr": 0.7,
+  "min_pos_frames": 2
+ },
+ "FAR_intrusion": "not identified without human labels (ADD3 section 8)",
+ "A_alert_person_share": {
+  "p": 0.8603798783202253,
+  "neff": 278.70773308823186,
+  "m": 530,
+  "empty_strata": 0,
+  "covered_share": 1.0,
+  "wilson95": [
+   0.8147714105598282,
+   0.8961891004836283
+  ],
+  "wilson9875": [
+   0.807439916044264,
+   0.9005577276000958
+  ],
+  "labels": {
+   "no_person": 62,
+   "person": 468
+  }
+ },
+ "A_window_person_share": {
+  "p": 0.15418466522678187,
+  "neff": 285,
+  "m": 285,
+  "empty_strata": 0,
+  "covered_share": 1.0,
+  "wilson95": [
+   0.11688434000146912,
+   0.2006833608904639
+  ],
+  "wilson9875": [
+   0.11226968683028168,
+   0.20808029050425494
+  ],
+  "labels": {
+   "no_person": 236,
+   "person": 49
+  }
+ }
+}

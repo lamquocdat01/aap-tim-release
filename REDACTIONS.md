@@ -25,3 +25,26 @@ Files added for tim-v3 that carried a local path; replaced in the released copie
 |---|---|---|---|
 | `scripts/theory_checks/theory_numbers.cpalpha1.json` | local interpreter path x1 | `7eaebb0af4ca3745aee0ff95e952ce876fe3ee1628f459b2215f5a25d01d8464` | `26a5c01ae2966d7342ea8fd73799c4700737bbe48d7e3b00a21c2276a8b47c1c` |
 | `scripts/render_silhouette.py` | local dataset root default x1; local dataset root in prose x1 | `f2b19add8bff3c71295cf42c163806c2f45f25bc3a0375334d40a804bbfb1549` | `789adcd937ec17b3d7b2a6cbd502ca04dfba9fd918eee1e6dd9bb09b0c9102fe` |
+
+## tim-v4 additions
+
+Files added or updated for tim-v4; local paths, and in two scripts the names of real site-2 segments, are replaced in the released copies only.
+The site-2 registration and its three addenda are **not** redacted, so that their registered hashes hold; by the author's decision they keep one private LAN address of a camera.
+
+| file | replaced | SHA256 original | SHA256 released |
+|---|---|---|---|
+| `02_Analysis_v4/analysis/a2p_coverage_sim.json` | local project path x3 | `826875d06ad8d97462eeeb3253abb744b37e9cccb50c076f57e7d51d55476e3f` | `541b19573d1d473e7e4955afb9e76268d886f37118f964ce15c7d9a0bde30909` |
+| `02_Analysis_v4/analysis/b4_a0_slack.py` | measurement tree default x1 | `e79c633e3556664cd3c6c63743f9aa5d23b4d958af8e5338e0560b30bd108686` | `7caf280b6f7e8fbd921d3613343ae3dc2a5e9379797a6f8ba59572e8969e44b4` |
+| `02_Analysis_v4/analysis/b5_dedup_numbers.py` | measurement tree default x1 | `e3464c46ea8cef3bfbef9e47b44fecb9e9d8f3516e2eadecad310ad024bbd3c0` | `41839a9b22dcf9d9e19c9e3701b7c335295deeea95c40bfe6394e6cd65fe75e3` |
+| `02_Analysis_v4/analysis/c2_dependence.json` | local project path x5 | `97bc162ab28381556c58911631ae7991566eb56383decf3a2f8ccf92e23ca889` | `34332eb61155e4db1eae5dc2d062e70914ffb2c6cdf94eb08b935081acb096f8` |
+| `02_Analysis_v4/analysis/c2_coverage_sim.json` | local project path x3 | `5a02fe63d418a89f1aa073f988b1d7828ca0dc52e360a5eefb5beac36a29e224` | `2c24152d0c3b9c8575761c2a92b0870bd43a8813b4e4d2f199c76bbae7265628` |
+| `02_Analysis_v4/analysis/c3_design_effect.json` | local project path x1 | `b587343d304e92808a6ba353ad9129fe3c8f60b8c5cb45202cb8ca2949be5d60` | `afb3badac37e4fb0244b505748f014bbb59ae2af49c9d493171db556bb9f4bf0` |
+| `02_Analysis_v4/analysis/c5_site2_pipeline.py` | private site-2 folder x1 | `82f041cb9c5db8e5235c6f6dc7ff55690e2d4fb49de5512dd243b31cc34b5ba6` | `fca06a0aa5d94505c436cc24870d674b37de8e9b90d8944f9d55742d1838aea7` |
+| `02_Analysis_v4/analysis/g4_episode_gap.json` | local project path x2 | `4169c7fac1b559de2daea7648a341009e28730008db3c27887a6c2055ea84a4e` | `c1169cda9156f74e73c5b1feeed0a76f99d6f4b181a673a4e82e47d4b38f0342` |
+| `02_Analysis_v4/analysis/fig3_onecol.py` | local dataset folder x1 | `bb7b46bae3faada25a9e9e937bdf9a0b2c90160fc87177472b9a2966837675f7` | `71562a1a891e68246909d6573e02f25a8246d71260ca284a133a7354f2e2810d` |
+| `02_Analysis_v4/site2/c2_coverage_sim_site2.json` | local project path x2 | `0dbf2d4e1ffd3eb6eae286364fb8838319aee2db132bcee969f02d834dcf2f69` | `d0f29f3076243e62dbc5fd1229f92af5e4bad95c61055c56d460a7da3da7e94e` |
+| `02_Analysis_v4/site2/run_unblind.py` | private site-2 folder x1 | `2c58bb27140fda1a3c5604e5b76f60bed4b0b0d9130ec9187daf4c6bde992253` | `f803301a5b21aebb686244009d8032cf6fb2efd1fc7af702102a355caa146d55` |
+| `02_Analysis_v4/site2/site2_make_macros.py` | private site-2 folder x1 | `5f13f45f9711218ce49243698bb57004a0057bde5dd15954577077dc6cea3a6d` | `a9d8585177a2543038d9b1e70ef36da4053acd267b3d9fb33c2eee24e81e5d27` |
+| `02_Analysis_v4/site2/h1_checks.py` | private site-2 folder x1; segment name or time x9 | `b2b35f350cccca45f3cd37d7c526b0ffe840ec2598036158a9dd2c1f1dcd86f2` | `83c5526a54ca4b2586c4e754c60f129a9996e7fad39ed9803b4f8baa6545876e` |
+| `02_Analysis_v4/site2/r2_checks.py` | private site-2 folder x1; local dataset root x1; segment name or time x2 | `f39fbff32b5f994b9aa7ae58d3daf6453c67a452b9394023ff278f0ae6b6ef1e` | `fb674ce1d16524186f11f9b0f1230465fed706d4f049b2d497ef4ddeebb6253f` |
+| `scripts/make_figures_alpha.py` | local dataset folder x1 | `3e2339f3aad83103243f70fb0f1bfcc0b53ca8c57f482ca7af69fa7e42bacf87` | `d253610e697b2191d05f9a4d80033317a33f3a3d452705a70028ff8ca268349a` |

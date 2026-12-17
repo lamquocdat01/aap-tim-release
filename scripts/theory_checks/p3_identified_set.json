@@ -1,0 +1,249 @@
+{
+ "check": "P3 identified set",
+ "rho_band": [
+  0.08,
+  0.568
+ ],
+ "rho_source": "OmniFall Table 2, class Fall, 7 staged source datasets",
+ "n_events_B": 78,
+ "by_theta": {
+  "0.3": {
+   "theta": 0.3,
+   "cov_B": 0.6282,
+   "k_over_n": "49/78",
+   "wilson95": [
+    0.5173,
+    0.7271
+   ],
+   "wilson95_recomputed": [
+    0.5173,
+    0.7271
+   ],
+   "wilson_match": true,
+   "H_plugin": [
+    0.050256,
+    0.35681759999999996
+   ],
+   "CS95": [
+    0.041384,
+    0.41299279999999994
+   ],
+   "no_assumption": [
+    0.0,
+    1.0
+   ]
+  },
+  "0.375": {
+   "theta": 0.375,
+   "cov_B": 0.4872,
+   "k_over_n": "38/78",
+   "wilson95": [
+    0.3795,
+    0.5961
+   ],
+   "wilson95_recomputed": [
+    0.3795,
+    0.5961
+   ],
+   "wilson_match": true,
+   "H_plugin": [
+    0.038976000000000004,
+    0.27672959999999996
+   ],
+   "CS95": [
+    0.03036,
+    0.33858479999999996
+   ],
+   "no_assumption": [
+    0.0,
+    1.0
+   ]
+  },
+  "0.45": {
+   "theta": 0.45,
+   "cov_B": 0.2436,
+   "k_over_n": "19/78",
+   "wilson95": [
+    0.1619,
+    0.3494
+   ],
+   "wilson95_recomputed": [
+    0.1619,
+    0.3494
+   ],
+   "wilson_match": true,
+   "H_plugin": [
+    0.019488000000000002,
+    0.13836479999999998
+   ],
+   "CS95": [
+    0.012952,
+    0.19845919999999997
+   ],
+   "no_assumption": [
+    0.0,
+    1.0
+   ]
+  },
+  "0.525": {
+   "theta": 0.525,
+   "cov_B": 0.1154,
+   "k_over_n": "9/78",
+   "wilson95": [
+    0.0619,
+    0.205
+   ],
+   "wilson95_recomputed": [
+    0.0619,
+    0.205
+   ],
+   "wilson_match": true,
+   "H_plugin": [
+    0.009232,
+    0.0655472
+   ],
+   "CS95": [
+    0.004952,
+    0.11643999999999999
+   ],
+   "no_assumption": [
+    0.0,
+    1.0
+   ]
+  },
+  "0.6": {
+   "theta": 0.6,
+   "cov_B": 0.0128,
+   "k_over_n": "1/78",
+   "wilson95": [
+    0.0023,
+    0.0691
+   ],
+   "wilson95_recomputed": [
+    0.0023,
+    0.0691
+   ],
+   "wilson_match": true,
+   "H_plugin": [
+    0.0010240000000000002,
+    0.0072704
+   ],
+   "CS95": [
+    0.000184,
+    0.03924879999999999
+   ],
+   "no_assumption": [
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "demo_theta": "0.525",
+ "demo": {
+  "theta": 0.525,
+  "cov_B": 0.1154,
+  "k_over_n": "9/78",
+  "wilson95": [
+   0.0619,
+   0.205
+  ],
+  "wilson95_recomputed": [
+   0.0619,
+   0.205
+  ],
+  "wilson_match": true,
+  "H_plugin": [
+   0.009232,
+   0.0655472
+  ],
+  "CS95": [
+   0.004952,
+   0.11643999999999999
+  ],
+  "no_assumption": [
+   0.0,
+   1.0
+  ]
+ },
+ "nested_bands_demo": [
+  {
+   "band": [
+    0.494,
+    0.494
+   ],
+   "label": "point (rho = GMDCSA24 row)",
+   "CS95": [
+    0.030578599999999997,
+    0.10127
+   ],
+   "width": 0.0706914
+  },
+  {
+   "band": [
+    0.164,
+    0.494
+   ],
+   "label": "inner (median..central)",
+   "CS95": [
+    0.0101516,
+    0.10127
+   ],
+   "width": 0.0911184
+  },
+  {
+   "band": [
+    0.08,
+    0.568
+   ],
+   "label": "registered band",
+   "CS95": [
+    0.004952,
+    0.11643999999999999
+   ],
+   "width": 0.11148799999999999
+  },
+  {
+   "band": [
+    0.0,
+    1.0
+   ],
+   "label": "rho <= 1 only",
+   "CS95": [
+    0.0,
+    0.205
+   ],
+   "width": 0.205
+  },
+  {
+   "band": [
+    0.0,
+    "inf"
+   ],
+   "label": "no assumption",
+   "CS95": [
+    0.0,
+    1.0
+   ],
+   "width": 1.0
+  }
+ ],
+ "monotone_in_band": true,
+ "expected_CS95_demo": [
+  0.005,
+  0.1164
+ ],
+ "matches_expected": true,
+ "provenance": [
+  {
+   "file": "01_Measurement/analysis/e12/E12_COST_AXIS.json",
+   "sha256": "38f2b9196c329abf448f3464dd3767f430cb0f23a34b1dcca22dffc4c5662972",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/generated_counts.json",
+   "sha256": "f3909e378a2234901db22b54ad6a20694e42ccad321ce694cd2437e323b79a3c",
+   "links_md": "matches LINKS.md"
+  }
+ ],
+ "verdict": "MATCH"
+}

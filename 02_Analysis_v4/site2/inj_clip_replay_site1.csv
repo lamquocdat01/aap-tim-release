@@ -1,0 +1,3 @@
+run_id,video_id,checker,t_alert,confidence,frame_idx,track_id,event_type
+EX_GMD_ADAPTED_Subject_3_Fall_06,Subject_3_Fall_06.mp4,IntrusionChecker,0.73,0.8882,12,std_1,INTRUSION
+EX_GMD_ADAPTED_Subject_3_Fall_06,Subject_3_Fall_06.mp4,FallChecker,4.13,0.552,63,fall_1,FALL_DETECTED

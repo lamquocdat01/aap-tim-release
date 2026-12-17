@@ -1,0 +1,2163 @@
+{
+ "check": "A2' rebuild",
+ "generated": "2026-11-29T14:59:54+07:00",
+ "python": "3.11.9",
+ "numpy": "1.26.4",
+ "scipy": "1.16.3",
+ "assumptions": {
+  "A2": "pairs (K_j, h_j) i.i.d. across segments, arbitrary dependence inside a segment",
+  "A2prime": "calendar days independent; arbitrary dependence within a day"
+ },
+ "estimator": {
+  "name": "dayCR-t-log",
+  "definition": "R = sum K / sum h; u_d = K_d - R h_d per calendar day; se = sqrt(G/(G-1) sum u_d^2) / sum h; interval R exp(-/+ t se/R), t = t_{G-1} quantile at 1 - (1 - level)/2",
+  "code": "c2_dependence.day_cr (95 %) and c2_dependence.log_ci (other levels)",
+  "G": 7,
+  "t_crit_95": 2.4469118511449692,
+  "t_crit_97_5": 2.9686866841534654,
+  "rng": "none (closed form)"
+ },
+ "data": {
+  "segments": 175,
+  "hours": 83.96258209375549,
+  "days": [
+   "2026-08-27",
+   "2026-08-28",
+   "2026-08-29",
+   "2026-08-30",
+   "2026-08-31",
+   "2026-09-01",
+   "2026-09-02"
+  ],
+  "weekdays": [
+   "Thu",
+   "Fri",
+   "Sat",
+   "Sun",
+   "Mon",
+   "Tue",
+   "Wed"
+  ],
+  "segments_per_day": [
+   31,
+   22,
+   8,
+   2,
+   48,
+   51,
+   13
+  ],
+  "hours_per_day": [
+   14.4846,
+   10.8336,
+   3.4396,
+   0.817,
+   23.9639,
+   23.9565,
+   6.4675
+  ],
+  "day_rule": "calendar day of the segment start, site clock UTC+7 (c2_dependence.layout)",
+  "loader": "_common.load_insitu + deployed_per_segment",
+  "inputs_sha256": {
+   "../Submission Elsevier/01_Measurement/generated_counts.json": "f3909e378a2234901db22b54ad6a20694e42ccad321ce694cd2437e323b79a3c",
+   "../Submission Elsevier/01_Measurement/analysis/e12/A1_FALL_BY_SEGMENT.json": "84a6f7e8bd171e2599dcaa594756c77eb04298467669e3f54078ebf6ca0e3743",
+   "../Submission Elsevier/01_Measurement/analysis/live_alert_index_20260902.csv": "7a3b46d2efc27912f42b784ea1fa17775f338ee1f3c743aca03c62e594fb9ba4",
+   "scripts/theory_checks/p1_table1_rebuild.json": "7c4402ab2e1ef494cff3c0d894e97fcaac62cdc702a578b374568ddcdf0ff1ff",
+   "scripts/theory_checks/p6_prediction_interval.json": "71ab9bd79d56f2258d0f334e4dab8ef1d73bcfdbb2ebfd3763de5ee72d56608c",
+   "scripts/theory_checks/p6_stratified.json": "3130b9d10ea00d0ca2578749e222e88de57782c2dba283ea391c740edf2592aa",
+   "scripts/theory_checks/theory_numbers.json": "86b4580b045a1fbeeeacb09fd83c6b17174b79e7e48d3ce3d151ff268d91bde7",
+   "07_Resubmit3/analysis/c2_dependence.json": "97bc162ab28381556c58911631ae7991566eb56383decf3a2f8ccf92e23ca889",
+   "07_Resubmit3/analysis/c2_coverage_sim.json": "5a02fe63d418a89f1aa073f988b1d7828ca0dc52e360a5eefb5beac36a29e224"
+  },
+  "calibration_csv": {
+   "path": "a2p_site1_segments.csv",
+   "sha256": "716b98bb0183d7866ddeede8d86426dc4c958a07fc4fc186e86ea48575edec4d",
+   "columns": [
+    "seg",
+    "start",
+    "hours",
+    "intrusion_replay",
+    "intrusion_live",
+    "helmet_replay",
+    "fall_replay",
+    "fall_replay_t0525"
+   ]
+  }
+ },
+ "seeds": {
+  "a2p_rebuild": "none (closed form)",
+  "A2_values": {
+   "Table I": "random.Random(20260905), 10 000 reps (p1 / count_everything)",
+   "deployed rate + FAR": "random.Random(20260905), 10 000 reps (p1)",
+   "P6": "numpy default_rng(20260911), 20 000 reps (p6)"
+  },
+  "coverage_c2": 20261130,
+  "coverage_a2p": 20261201
+ },
+ "table1": {
+  "IntrusionChecker": {
+   "level": 0.95,
+   "rate": 69.4595122561594,
+   "interval": [
+    31.80908382262123,
+    151.67440438609856
+   ],
+   "se": 22.16971233107608,
+   "se_over_rate": 0.3191746041825993,
+   "G": 7,
+   "t_quantile": 0.975,
+   "t_crit": 2.4469118511449692,
+   "se_iid": 8.844072066469224,
+   "day_cr_95_reproduced_bitwise": true,
+   "channel": "IntrusionChecker",
+   "alerts": 5832,
+   "A2": {
+    "interval": [
+     52.64744775777001,
+     87.17783306293921
+    ],
+    "printed": [
+     "52.6474",
+     "87.1778"
+    ],
+    "macros": [
+     "CntFarIntrusioncheckerPooledCiLo",
+     "CntFarIntrusioncheckerPooledCiHi"
+    ],
+    "method": "i.i.d. segment block bootstrap, random.Random(20260905), 10 000 reps"
+   },
+   "width_ratio": 3.4712998277935077,
+   "c2_f_prime": [
+    31.80908382262123,
+    151.67440438609856
+   ]
+  },
+  "HelmetChecker": {
+   "level": 0.95,
+   "rate": 8.289406812463467,
+   "interval": [
+    4.175703150943892,
+    16.45573519443864
+   ],
+   "se": 2.322932138811259,
+   "se_over_rate": 0.2802289948321313,
+   "G": 7,
+   "t_quantile": 0.975,
+   "t_crit": 2.4469118511449692,
+   "se_iid": 1.40604893204161,
+   "day_cr_95_reproduced_bitwise": true,
+   "channel": "HelmetChecker",
+   "alerts": 696,
+   "A2": {
+    "interval": [
+     5.72038451063138,
+     11.23772963311722
+    ],
+    "printed": [
+     "5.7204",
+     "11.2377"
+    ],
+    "macros": [
+     "CntFarHelmetcheckerPooledCiLo",
+     "CntFarHelmetcheckerPooledCiHi"
+    ],
+    "method": "i.i.d. segment block bootstrap, random.Random(20260905), 10 000 reps"
+   },
+   "width_ratio": 2.2257139567810786,
+   "c2_f_prime": [
+    4.175703150943892,
+    16.45573519443864
+   ]
+  },
+  "FallChecker": {
+   "level": 0.95,
+   "rate": 1.0838161205950798,
+   "interval": [
+    0.4943298589948411,
+    2.376262250575536
+   ],
+   "se": 0.34771974392191907,
+   "se_over_rate": 0.32082909389740405,
+   "G": 7,
+   "t_quantile": 0.975,
+   "t_crit": 2.4469118511449692,
+   "se_iid": 0.3480243441317143,
+   "day_cr_95_reproduced_bitwise": true,
+   "channel": "FallChecker",
+   "alerts": 91,
+   "A2": {
+    "interval": [
+     0.47818809516166677,
+     1.8114316487099356
+    ],
+    "printed": [
+     "0.4782",
+     "1.8114"
+    ],
+    "macros": [
+     "CntFarFallcheckerPooledCiLo",
+     "CntFarFallcheckerPooledCiHi"
+    ],
+    "method": "i.i.d. segment block bootstrap, random.Random(20260905), 10 000 reps"
+   },
+   "width_ratio": 1.4115443397960983,
+   "c2_f_prime": [
+    0.4943298589948411,
+    2.376262250575536
+   ]
+  }
+ },
+ "deployed_intrusion": {
+  "alerts": 11257,
+  "rate": 134.07162713778916,
+  "ci95": {
+   "level": 0.95,
+   "rate": 134.07162713778916,
+   "interval": [
+    59.8389210271401,
+    300.3931370223347
+   ],
+   "se": 44.201829132802544,
+   "se_over_rate": 0.32968816800720324,
+   "G": 7,
+   "t_quantile": 0.975,
+   "t_crit": 2.4469118511449692,
+   "se_iid": 17.299304416279515,
+   "day_cr_95_reproduced_bitwise": true
+  },
+  "ci97_5": {
+   "level": 0.975,
+   "rate": 134.07162713778916,
+   "interval": [
+    50.38196701510572,
+    356.77847190811286
+   ],
+   "se": 44.201829132802544,
+   "se_over_rate": 0.32968816800720324,
+   "G": 7,
+   "t_quantile": 0.9875,
+   "t_crit": 2.9686866841534654,
+   "se_iid": 17.299304416279515,
+   "day_cr_95_reproduced_bitwise": true
+  },
+  "A2": {
+   "ci95": [
+    101.24903025752177,
+    168.50644018122182
+   ],
+   "ci97_5": [
+    96.82927189268304,
+    173.73064331807475
+   ],
+   "method": "i.i.d. segment block bootstrap, random.Random(20260905), 10 000 reps (p1_table1_rebuild.json)"
+  },
+  "width_ratio_95": 3.5766202752691574,
+  "width_ratio_97_5": 3.9842788134183973,
+  "upper_ratio_95": 1.7826804524460556,
+  "upper_ratio_97_5": 2.0536300625728128
+ },
+ "far": {
+  "construction": "p1_table1_rebuild.py, rate component replaced by dayCR-t-log",
+  "labels": {
+   "labelled": 100,
+   "false": 0,
+   "source": "p1_table1_rebuild.json (checked against generated_counts.json and _common.wilson)",
+   "wilson95_upper": 0.03699349820698568,
+   "wilson97_5_upper": 0.0478356531042335,
+   "wilson_exact_one_sided_coverage_95": {
+    "n": 100,
+    "z": 1.959963984540054,
+    "nominal_one_sided": 0.975,
+    "inf_coverage_all_f": 0.8378639174193392,
+    "argmin_f": 0.9982325679368587,
+    "inf_coverage_f_le_0.5": 0.9688491532044261,
+    "argmin_f_le_0.5": 0.49799741320943725,
+    "inf_coverage_f_le_0.10": 0.9733780287639232,
+    "argmin_f_le_0.10": 0.09837071435897858,
+    "used_for_joint_bound": "inf over f <= 0.5 (a false fraction above one half is not a false-alarm regime; the all-f infimum is attained at f > 0.99)"
+   },
+   "wilson_exact_one_sided_coverage_97_5": {
+    "n": 100,
+    "z": 2.241402727604947,
+    "nominal_one_sided": 0.9875,
+    "inf_coverage_all_f": 0.8644649923186677,
+    "argmin_f": 0.9985446154069116,
+    "inf_coverage_f_le_0.5": 0.9842158973851928,
+    "argmin_f_le_0.5": 0.4920559906038436,
+    "inf_coverage_f_le_0.10": 0.9892315704838522,
+    "argmin_f_le_0.10": 0.0960429666212337,
+    "used_for_joint_bound": "inf over f <= 0.5 (a false fraction above one half is not a false-alarm regime; the all-f infimum is attained at f > 0.99)"
+   },
+   "assumption": "A3 (labels a simple random sample of deployed alerts); untouched by A2'"
+  },
+  "point": 0.0,
+  "upper_joint95_bonferroni": 17.066731217255004,
+  "upper_product_of_95": 11.112592975826542,
+  "rate_component": {
+   "joint": 356.77847190811286,
+   "ninety": 300.3931370223347
+  },
+  "A2": {
+   "upper_joint95_bonferroni": 8.310518787338745,
+   "upper_product_of_95": 6.2336426927095685,
+   "printed": {
+    "IntrusionDepFarHiJoint": "8.3105",
+    "IntrusionDepFarHiNinety": "6.2336"
+   }
+  },
+  "ratio_joint": 2.0536300625728128,
+  "ratio_ninety": 1.7826804524460558,
+  "level_accounting": "p1 labels the 97.5 % x 97.5 % product 'joint >= 95 %' and the 95 % x 95 % product 'joint >= 90 %' (union bound over two-sided misses). Only an upper miss of either factor can make r f > U_r U_f, and each factor's upper limit is one-sided 98.75 % (resp. 97.5 %), so the union bound gives one-sided joint >= 97.5 % (resp. >= 95 %). Labels kept as p1 has them; flagged for the author.",
+  "coverage": {
+   "joint95": {
+    "rate_upper_coverage": [
+     0.8838,
+     0.98425
+    ],
+    "rate_upper_stress_S4": 0.89595,
+    "wilson_inf_coverage_f_le_0.5": 0.9842158973851928,
+    "bonferroni_lower_bound_by_scenario": {
+     "S0": 0.9262158973851928,
+     "S1": 0.9684658973851927,
+     "S2": 0.8680158973851928,
+     "S3": 0.9399158973851929,
+     "S4": 0.8801658973851927
+    },
+    "bonferroni_lower_bound_S0_S3": 0.8680158973851928,
+    "bonferroni_lower_bound_S4": 0.8801658973851927,
+    "nominal_label_p1": "joint >= 95 %"
+   },
+   "ninety": {
+    "rate_upper_coverage": [
+     0.8324,
+     0.96785
+    ],
+    "rate_upper_stress_S4": 0.8473,
+    "wilson_inf_coverage_f_le_0.5": 0.9688491532044261,
+    "bonferroni_lower_bound_by_scenario": {
+     "S0": 0.8810991532044261,
+     "S1": 0.936699153204426,
+     "S2": 0.8012491532044261,
+     "S3": 0.8964491532044261,
+     "S4": 0.8161491532044263
+    },
+    "bonferroni_lower_bound_S0_S3": 0.8012491532044261,
+    "bonferroni_lower_bound_S4": 0.8161491532044263,
+    "nominal_label_p1": "joint >= 90 %"
+   }
+  }
+ },
+ "p6": {
+  "theta": 0.525,
+  "theta_note": "the P6 corpus rate 0.5240 /h is the fall replay at theta = 0.525 (\\CntDFivesTheta, key '0.525' of A1_FALL_BY_SEGMENT.json, the key p6_prediction_interval.py reads); Table I's fall row is theta = 0.45 (1.0838 /h)",
+  "data": "A1_FALL_BY_SEGMENT.json, 175 segments, 44 alerts, 83.9626 h",
+  "corpus_rate": 0.5240428823231932,
+  "ci95": {
+   "level": 0.95,
+   "rate": 0.5240428823231932,
+   "interval": [
+    0.23853413176789706,
+    1.1512857320595817
+   ],
+   "se": 0.1685609438728443,
+   "se_over_rate": 0.3216548674901907,
+   "G": 7,
+   "t_quantile": 0.975,
+   "t_crit": 2.4469118511449692,
+   "se_iid": 0.1503349918328081,
+   "day_cr_95_reproduced_bitwise": true
+  },
+  "A2": {
+   "ci95": [
+    0.25363056717180293,
+    0.8405909539374788
+   ],
+   "printed": [
+    "0.254",
+    "0.841"
+   ],
+   "macros": [
+    "ThNPsixCILo",
+    "ThNPsixCIHi"
+   ],
+   "method": "i.i.d. segment bootstrap, numpy default_rng(20260911), first call rng.integers(0,175,(20000,175))"
+  },
+  "width_ratio": 1.5550480422047117,
+  "a2p_upper_vs_observed": "below the observed verification rate 1.7538",
+  "prediction_interval": {
+   "changed_by_A2prime": false,
+   "argument": "The PI is design-based: conditional on the 175 corpus values (h_j, K_j), the law of the eight-segment rate R_8 is fixed by the registered randomisation alone (simple random sampling or the registered stratified draw, executed by a seeded program), and the Monte Carlo replicates draw from that randomisation, not from a model of the corpus. A2 and A2' are superpopulation statements about how the corpus values were generated; neither enters the conditional law of R_8. Dependence between segments (within or across days) changes what the corpus is evidence for about the long-run rate, i.e. the CI, but not which subsets of the fixed corpus the design can return. The unconditional universe redraws the sweep sample too and is still a randomisation over the fixed corpus. What A2' does change is the first-order comparison sqrt(J/n - 1): that factor is the ratio of the design s.d. of R_8 to the i.i.d. s.e. of the corpus rate; against the A2' s.e. it becomes sqrt(J/n - 1) x se_iid / se_dayCR.",
+   "carried_over": {
+    "stratified_conditional": {
+     "pi95": [
+      0.0,
+      1.8920845641793307
+     ],
+     "p_ge_observed_pct": 3.64,
+     "p_zero_pct": 54.065,
+     "observed_in_PI": "IN",
+     "macros": [
+      "ThNPsixStratPILo",
+      "ThNPsixStratPIHi",
+      "ThNPsixStratPge",
+      "ThNPsixStratPzero",
+      "ThNPsixStratInOut"
+     ]
+    },
+    "stratified_unconditional": {
+     "pi95": [
+      0.0,
+      2.250728986117278
+     ],
+     "p_rate_ge_observed_pct": 5.915,
+     "p_rate_zero_pct": 43.925,
+     "observed_in_PI": "IN"
+    },
+    "simple_random_sample": {
+     "pi95": [
+      0.0,
+      2.2812749778364387
+     ],
+     "p_ge_observed_pct": 6.05,
+     "p_zero_pct": 45.86
+    },
+    "recheck": "quantiles of the stored replicate arrays p6_rates_stratified.npy / p6_rates_simple.npy (read-only)"
+   }
+  },
+  "var_factor": {
+   "iid": 4.568916720624267,
+   "A2prime": 4.074894469017542,
+   "se_iid": 0.1503349918328081,
+   "se_dayCR": 0.1685609438728443,
+   "se_ratio_dayCR_over_iid": 1.1212355940412448,
+   "note": "first-order PI-to-CI width factor; the PI itself is unchanged"
+  }
+ },
+ "zero_rows": {
+  "channels": [
+   "SmokeFireChecker",
+   "RunningChecker"
+  ],
+  "replay_alerts": 0,
+  "days": 7,
+  "hours": 83.96258209375549,
+  "hours_per_day": [
+   14.4846,
+   10.8336,
+   3.4396,
+   0.817,
+   23.9639,
+   23.9565,
+   6.4675
+  ],
+  "current": {
+   "episode_limit": 0.043934802409897396,
+   "printed": "0.0439",
+   "assumption": "alert episodes Poisson with a deterministic (possibly diurnal) intensity; P(K = 0) = exp(-nu T)"
+  },
+  "day_level": {
+   "statement": "Under A2' let X_d = 1{>= 1 alert on day d}, independent with P(X_d = 1) = q_d. All G days zero has probability prod(1 - q_d). Values with prod(1 - q_d) < 0.025 are rejected, so the geometric-mean daily no-alert probability (prod(1 - q_d))^(1/G) >= 0.025^(1/G) and, for equal q, q <= 1 - 0.025^(1/G). Equivalently min_d q_d <= that value; a single day may have q_d up to 0.975.",
+   "q_upper_two_sided_95": 0.4096163972250034,
+   "q_upper_one_sided_95": 0.3481636551311609,
+   "no_rate_bound": "A2' alone bounds no mean rate: a Cox (doubly stochastic) day model with nu_d = 0 w.p. 1 - p and nu_d = M w.p. p, p <= 0.4096, gives P(all zero) >= 0.025 while E nu = p M is unbounded in M.",
+   "equivalence": "with equal day exposure T/G the Poisson episode limit implies the same per-day bound: 1 - exp(-nu_U T/G) = 1 - 0.025^(1/G); A2' removes only the translation into an hourly rate",
+   "day_exposure_note": "site-1 day exposures are unequal (14.48, 10.83, 3.44, 0.82, 23.96, 23.96, 6.47 h), so equal q is not natural"
+  },
+  "recommendation": "keep the Table I entry (episode-rate limit, Poisson episodes), labelled as conditional on the episode model; add one supplement sentence that A2' alone gives only the day-level statement (q <= 0.41) and no rate bound; do not print it in Table I"
+ },
+ "coverage_A2_iid_bootstrap": {
+  "source": "c2_coverage_sim.json, ZC family, site-1 layout, method a_iid (i.i.d. segment percentile bootstrap, B = 499; the printed A2 intervals use the same resampling with random.Random and 10 000 reps)",
+  "channels": "intrusion replay, helmet replay (the channels C2 simulated with every method)",
+  "by_channel": {
+   "intrusion_replay": {
+    "S0": {
+     "a_iid": 0.8766666666666667,
+     "f_day_cr_t_log": 0.906
+    },
+    "S1": {
+     "a_iid": 0.43866666666666665,
+     "f_day_cr_t_log": 0.934
+    },
+    "S2": {
+     "a_iid": 0.4,
+     "f_day_cr_t_log": 0.8613333333333333
+    },
+    "S3": {
+     "a_iid": 0.47933333333333333,
+     "f_day_cr_t_log": 0.9486666666666667
+    },
+    "S4": {
+     "a_iid": 0.24666666666666667,
+     "f_day_cr_t_log": 0.8053333333333333
+    }
+   },
+   "helmet_replay": {
+    "S0": {
+     "a_iid": 0.9093333333333333,
+     "f_day_cr_t_log": 0.9153333333333333
+    },
+    "S1": {
+     "a_iid": 0.556,
+     "f_day_cr_t_log": 0.9486666666666667
+    },
+    "S2": {
+     "a_iid": 0.49733333333333335,
+     "f_day_cr_t_log": 0.9073333333333333
+    },
+    "S3": {
+     "a_iid": 0.442,
+     "f_day_cr_t_log": 0.9073333333333333
+    },
+    "S4": {
+     "a_iid": 0.2786666666666667,
+     "f_day_cr_t_log": 0.6993333333333334
+    }
+   }
+  },
+  "iid_S0_S3": [
+   0.4,
+   0.9093333333333333
+  ],
+  "iid_S1_S3": [
+   0.4,
+   0.556
+  ],
+  "iid_S4": [
+   0.24666666666666667,
+   0.2786666666666667
+  ],
+  "daycr_S1_S3_same_channels": [
+   0.8613333333333333,
+   0.9486666666666667
+  ]
+ },
+ "coverage": {
+  "IntrusionReplay": {
+   "kind": "two_sided_95",
+   "nominal": 0.95,
+   "source": "c2_coverage_sim.json (seed 20261130, B = 499)",
+   "family": "ZC",
+   "layout": "site-1 csv",
+   "estimand": "theta_A (expected rate over the fixed site-1 layout)",
+   "reps": 1500,
+   "mc_band_at_nominal": [
+    0.9389706665664398,
+    0.9610293334335601
+   ],
+   "by_scenario": {
+    "S0": {
+     "coverage": 0.906,
+     "mc_se": 0.007534985069660058,
+     "miss_low": 0.019333333333333334,
+     "miss_high": 0.07466666666666663,
+     "coverage_B": 0.906,
+     "median_rel_width": 0.8431663414171452,
+     "reps": 1500,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 1.5,
+      "w": 0.0
+     }
+    },
+    "S1": {
+     "coverage": 0.934,
+     "mc_se": 0.006410616195031487,
+     "miss_low": 0.030666666666666665,
+     "miss_high": 0.035333333333333286,
+     "coverage_B": 0.932,
+     "median_rel_width": 1.8368366969447665,
+     "reps": 1500,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 0.5,
+      "w": 0.6
+     }
+    },
+    "S2": {
+     "coverage": 0.8613333333333333,
+     "mc_se": 0.008923311127685815,
+     "miss_low": 0.019333333333333334,
+     "miss_high": 0.11933333333333337,
+     "coverage_B": 0.8526666666666667,
+     "median_rel_width": 1.9420912484821975,
+     "reps": 1500,
+     "params": {
+      "kind": "ar1",
+      "par": 0.9,
+      "s_e": 1.25,
+      "w": 0.0
+     }
+    },
+    "S3": {
+     "coverage": 0.9486666666666667,
+     "mc_se": 0.005697848846843999,
+     "miss_low": 0.027333333333333334,
+     "miss_high": 0.024000000000000007,
+     "coverage_B": 0.9506666666666667,
+     "median_rel_width": 1.74899752224981,
+     "reps": 1500,
+     "params": {
+      "kind": "arfima",
+      "par": 0.2,
+      "s_e": 0.25,
+      "w": 0.6
+     }
+    },
+    "S4": {
+     "coverage": 0.8053333333333333,
+     "mc_se": 0.010223227003758176,
+     "miss_low": 0.05466666666666667,
+     "miss_high": 0.13999999999999999,
+     "coverage_B": 0.7966666666666666,
+     "median_rel_width": 2.0720463768887996,
+     "reps": 1500,
+     "params": {
+      "kind": "arfima",
+      "par": 0.4,
+      "s_e": 1.0,
+      "w": 0.6
+     }
+    }
+   },
+   "range_S0_S3": [
+    0.8613333333333333,
+    0.9486666666666667
+   ],
+   "stress_S4": 0.8053333333333333,
+   "scenarios_note": "C2 calibration, f_day_cr_t_log, unchanged",
+   "phrase": "nominal 95 %, simulated 0.86–0.95 (ZC S0–S3, site-1 layout, 1 500 reps); 0.81 under long memory (S4, d = 0.4)"
+  },
+  "HelmetReplay": {
+   "kind": "two_sided_95",
+   "nominal": 0.95,
+   "source": "c2_coverage_sim.json (seed 20261130, B = 499)",
+   "family": "ZC",
+   "layout": "site-1 csv",
+   "estimand": "theta_A (expected rate over the fixed site-1 layout)",
+   "reps": 1500,
+   "mc_band_at_nominal": [
+    0.9389706665664398,
+    0.9610293334335601
+   ],
+   "by_scenario": {
+    "S0": {
+     "coverage": 0.9153333333333333,
+     "mc_se": 0.007187870441339457,
+     "miss_low": 0.026,
+     "miss_high": 0.05866666666666667,
+     "coverage_B": 0.9153333333333333,
+     "median_rel_width": 0.779591946163685,
+     "reps": 1500,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 1.25,
+      "w": 0.0
+     }
+    },
+    "S1": {
+     "coverage": 0.9486666666666667,
+     "mc_se": 0.005697848846843999,
+     "miss_low": 0.03333333333333333,
+     "miss_high": 0.01800000000000001,
+     "coverage_B": 0.95,
+     "median_rel_width": 1.6452108990152903,
+     "reps": 1500,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 0.25,
+      "w": 0.6
+     }
+    },
+    "S2": {
+     "coverage": 0.9073333333333333,
+     "mc_se": 0.007486857620994073,
+     "miss_low": 0.024666666666666667,
+     "miss_high": 0.068,
+     "coverage_B": 0.908,
+     "median_rel_width": 1.8123204082978832,
+     "reps": 1500,
+     "params": {
+      "kind": "ar1",
+      "par": 0.8,
+      "s_e": 1.0,
+      "w": 0.2
+     }
+    },
+    "S3": {
+     "coverage": 0.9073333333333333,
+     "mc_se": 0.007486857620994073,
+     "miss_low": 0.024,
+     "miss_high": 0.06866666666666668,
+     "coverage_B": 0.906,
+     "median_rel_width": 1.9537966326059677,
+     "reps": 1500,
+     "params": {
+      "kind": "arfima",
+      "par": 0.2,
+      "s_e": 0.75,
+      "w": 0.6
+     }
+    },
+    "S4": {
+     "coverage": 0.6993333333333334,
+     "mc_se": 0.01183965715219328,
+     "miss_low": 0.09333333333333334,
+     "miss_high": 0.20733333333333331,
+     "coverage_B": 0.7006666666666667,
+     "median_rel_width": 1.5391418478085077,
+     "reps": 1500,
+     "params": {
+      "kind": "arfima",
+      "par": 0.4,
+      "s_e": 1.0,
+      "w": 0.2
+     }
+    }
+   },
+   "range_S0_S3": [
+    0.9073333333333333,
+    0.9486666666666667
+   ],
+   "stress_S4": 0.6993333333333334,
+   "scenarios_note": "C2 calibration, f_day_cr_t_log, unchanged",
+   "phrase": "nominal 95 %, simulated 0.91–0.95 (ZC S0–S3, site-1 layout, 1 500 reps); 0.70 under long memory (S4, d = 0.4)"
+  },
+  "FallReplay": {
+   "kind": "two_sided_95",
+   "nominal": 0.95,
+   "source": "a2p_coverage_sim.json (seed 20261201)",
+   "family": "ZC",
+   "layout": "site-1 csv",
+   "estimand": "theta_A (expected rate over the fixed site-1 layout)",
+   "reps": 20000,
+   "mc_band_at_nominal": [
+    0.9469794926420966,
+    0.9530205073579033
+   ],
+   "by_scenario": {
+    "S0": {
+     "nominal": 0.95,
+     "coverage": 0.9074,
+     "mc_se": 0.0020496980265395197,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.0267,
+     "miss_high": 0.0659,
+     "coverage_B": 0.9074,
+     "median_rel_width": 1.5754827469325678,
+     "median_rel_upper": 2.0586518312618276,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 1.5,
+      "w": 0.0
+     }
+    },
+    "S1": {
+     "nominal": 0.95,
+     "coverage": 0.8783,
+     "mc_se": 0.002311807842360606,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.02705,
+     "miss_high": 0.09465,
+     "coverage_B": 0.87565,
+     "median_rel_width": 2.6660336191974854,
+     "median_rel_upper": 2.9566461146603045,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 1.0,
+      "w": 0.4
+     }
+    },
+    "S2": {
+     "nominal": 0.95,
+     "coverage": 0.91025,
+     "mc_se": 0.0020210756727544864,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.02425,
+     "miss_high": 0.0655,
+     "coverage_B": 0.90855,
+     "median_rel_width": 1.981400503889879,
+     "median_rel_upper": 2.3927198952477884,
+     "reps": 20000,
+     "params": {
+      "kind": "ar1",
+      "par": 0.5,
+      "s_e": 1.25,
+      "w": 0.0
+     }
+    },
+    "S3": {
+     "nominal": 0.95,
+     "coverage": 0.86225,
+     "mc_se": 0.0024369544261229016,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.03195,
+     "miss_high": 0.1058,
+     "coverage_B": 0.8605,
+     "median_rel_width": 2.3351110096335495,
+     "median_rel_upper": 2.667880882127303,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.2,
+      "s_e": 1.25,
+      "w": 0.2
+     }
+    },
+    "S4": {
+     "nominal": 0.95,
+     "coverage": 0.615,
+     "mc_se": 0.0034407484650872113,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.11155,
+     "miss_high": 0.27345,
+     "coverage_B": 0.61145,
+     "median_rel_width": 1.7522216717486279,
+     "median_rel_upper": 2.019443116503513,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.4,
+      "s_e": 1.0,
+      "w": 0.0
+     }
+    }
+   },
+   "range_S0_S3": [
+    0.86225,
+    0.91025
+   ],
+   "stress_S4": 0.615,
+   "scenarios_note": "calibrated here exactly as c2_coverage_sim.calibrate (ZC grid, 100 sims per point, seed [20261201, 1, 0])",
+   "phrase": "nominal 95 %, simulated 0.86–0.91 (ZC S0–S3, site-1 layout, 20 000 reps); 0.61 under long memory (S4, d = 0.4)"
+  },
+  "IntrusionDep95": {
+   "kind": "two_sided_95",
+   "nominal": 0.95,
+   "source": "a2p_coverage_sim.json (seed 20261201)",
+   "family": "ZC",
+   "layout": "site-1 csv",
+   "estimand": "theta_A (expected rate over the fixed site-1 layout)",
+   "reps": 20000,
+   "mc_band_at_nominal": [
+    0.9469794926420966,
+    0.9530205073579033
+   ],
+   "by_scenario": {
+    "S0": {
+     "nominal": 0.95,
+     "coverage": 0.8948,
+     "mc_se": 0.0021694810439365445,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.01745,
+     "miss_high": 0.08775,
+     "coverage_B": 0.8948,
+     "median_rel_width": 0.8165669945181034,
+     "median_rel_upper": 1.4659554947179676,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 1.5,
+      "w": 0.0
+     }
+    },
+    "S1": {
+     "nominal": 0.95,
+     "coverage": 0.9405,
+     "mc_se": 0.0016727185955802606,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.02735,
+     "miss_high": 0.03215,
+     "coverage_B": 0.93915,
+     "median_rel_width": 1.671456106013855,
+     "median_rel_upper": 2.2094088795782723,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 0.25,
+      "w": 0.6
+     }
+    },
+    "S2": {
+     "nominal": 0.95,
+     "coverage": 0.8076,
+     "mc_se": 0.002787312684289296,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.0248,
+     "miss_high": 0.1676,
+     "coverage_B": 0.79415,
+     "median_rel_width": 2.080308932532725,
+     "median_rel_upper": 2.376566423458006,
+     "reps": 20000,
+     "params": {
+      "kind": "ar1",
+      "par": 0.9,
+      "s_e": 1.5,
+      "w": 0.2
+     }
+    },
+    "S3": {
+     "nominal": 0.95,
+     "coverage": 0.89895,
+     "mc_se": 0.002131183913931409,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.02865,
+     "miss_high": 0.0724,
+     "coverage_B": 0.89115,
+     "median_rel_width": 1.949534476421687,
+     "median_rel_upper": 2.3798392831147375,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.2,
+      "s_e": 0.75,
+      "w": 0.6
+     }
+    },
+    "S4": {
+     "nominal": 0.95,
+     "coverage": 0.7994,
+     "mc_se": 0.0028316041389996587,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.0479,
+     "miss_high": 0.1527,
+     "coverage_B": 0.79145,
+     "median_rel_width": 2.048543778020868,
+     "median_rel_upper": 2.39233117684117,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.4,
+      "s_e": 1.0,
+      "w": 0.6
+     }
+    }
+   },
+   "range_S0_S3": [
+    0.8076,
+    0.9405
+   ],
+   "stress_S4": 0.7994,
+   "scenarios_note": "calibrated here exactly as c2_coverage_sim.calibrate (ZC grid, 100 sims per point, seed [20261201, 3, 0])",
+   "phrase": "nominal 95 %, simulated 0.81–0.94 (ZC S0–S3, site-1 layout, 20 000 reps); 0.80 under long memory (S4, d = 0.4)"
+  },
+  "IntrusionDepUpper95": {
+   "kind": "upper_975",
+   "nominal": 0.975,
+   "source": "a2p_coverage_sim.json (seed 20261201)",
+   "family": "ZC",
+   "layout": "site-1 csv",
+   "estimand": "theta_A (expected rate over the fixed site-1 layout)",
+   "reps": 20000,
+   "mc_band_at_nominal": [
+    0.9728362583477409,
+    0.977163741652259
+   ],
+   "by_scenario": {
+    "S0": {
+     "nominal": 0.975,
+     "coverage": 0.91225,
+     "mc_se": 0.0020006241213681294,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": null,
+     "miss_high": 0.08775,
+     "coverage_B": 0.91225,
+     "median_rel_width": null,
+     "median_rel_upper": 1.4659554947179676,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 1.5,
+      "w": 0.0
+     }
+    },
+    "S1": {
+     "nominal": 0.975,
+     "coverage": 0.96785,
+     "mc_se": 0.001247324687080313,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": null,
+     "miss_high": 0.03215,
+     "coverage_B": 0.9565,
+     "median_rel_width": null,
+     "median_rel_upper": 2.2094088795782723,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 0.25,
+      "w": 0.6
+     }
+    },
+    "S2": {
+     "nominal": 0.975,
+     "coverage": 0.8324,
+     "mc_se": 0.0026411194596231346,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": null,
+     "miss_high": 0.1676,
+     "coverage_B": 0.8139,
+     "median_rel_width": null,
+     "median_rel_upper": 2.376566423458006,
+     "reps": 20000,
+     "params": {
+      "kind": "ar1",
+      "par": 0.9,
+      "s_e": 1.5,
+      "w": 0.2
+     }
+    },
+    "S3": {
+     "nominal": 0.975,
+     "coverage": 0.9276,
+     "mc_se": 0.0018324606407778589,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": null,
+     "miss_high": 0.0724,
+     "coverage_B": 0.912,
+     "median_rel_width": null,
+     "median_rel_upper": 2.3798392831147375,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.2,
+      "s_e": 0.75,
+      "w": 0.6
+     }
+    },
+    "S4": {
+     "nominal": 0.975,
+     "coverage": 0.8473,
+     "mc_se": 0.002543449527708383,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": null,
+     "miss_high": 0.1527,
+     "coverage_B": 0.8301,
+     "median_rel_width": null,
+     "median_rel_upper": 2.39233117684117,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.4,
+      "s_e": 1.0,
+      "w": 0.6
+     }
+    }
+   },
+   "range_S0_S3": [
+    0.8324,
+    0.96785
+   ],
+   "stress_S4": 0.8473,
+   "scenarios_note": "calibrated here exactly as c2_coverage_sim.calibrate (ZC grid, 100 sims per point, seed [20261201, 3, 0])",
+   "phrase": "nominal 97.5 % (one-sided upper), simulated 0.83–0.97 (ZC S0–S3, site-1 layout, 20 000 reps); 0.85 under long memory (S4, d = 0.4)"
+  },
+  "IntrusionDep975": {
+   "kind": "two_sided_975",
+   "nominal": 0.975,
+   "source": "a2p_coverage_sim.json (seed 20261201)",
+   "family": "ZC",
+   "layout": "site-1 csv",
+   "estimand": "theta_A (expected rate over the fixed site-1 layout)",
+   "reps": 20000,
+   "mc_band_at_nominal": [
+    0.9728362583477409,
+    0.977163741652259
+   ],
+   "by_scenario": {
+    "S0": {
+     "nominal": 0.975,
+     "coverage": 0.93275,
+     "mc_se": 0.0017709804840821937,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": 0.00925,
+     "miss_high": 0.058,
+     "coverage_B": 0.93275,
+     "median_rel_width": 1.0044716496403883,
+     "median_rel_upper": 1.6032803941052163,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 1.5,
+      "w": 0.0
+     }
+    },
+    "S1": {
+     "nominal": 0.975,
+     "coverage": 0.9712,
+     "mc_se": 0.001182593759496473,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": 0.01305,
+     "miss_high": 0.01575,
+     "coverage_B": 0.9706,
+     "median_rel_width": 2.121422472123685,
+     "median_rel_upper": 2.5957550206647086,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 0.25,
+      "w": 0.6
+     }
+    },
+    "S2": {
+     "nominal": 0.975,
+     "coverage": 0.87115,
+     "mc_se": 0.0023690470394232364,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": 0.01265,
+     "miss_high": 0.1162,
+     "coverage_B": 0.85815,
+     "median_rel_width": 2.791893789784017,
+     "median_rel_upper": 3.0399509852407656,
+     "reps": 20000,
+     "params": {
+      "kind": "ar1",
+      "par": 0.9,
+      "s_e": 1.5,
+      "w": 0.2
+     }
+    },
+    "S3": {
+     "nominal": 0.975,
+     "coverage": 0.9406,
+     "mc_se": 0.0016714012085672309,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": 0.0151,
+     "miss_high": 0.0443,
+     "coverage_B": 0.9357,
+     "median_rel_width": 2.546694399934428,
+     "median_rel_upper": 2.908343220230767,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.2,
+      "s_e": 0.75,
+      "w": 0.6
+     }
+    },
+    "S4": {
+     "nominal": 0.975,
+     "coverage": 0.8681,
+     "mc_se": 0.0023927221944889466,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9728362583477409,
+      0.977163741652259
+     ],
+     "miss_low": 0.02785,
+     "miss_high": 0.10405,
+     "coverage_B": 0.8619,
+     "median_rel_width": 2.7241076550433756,
+     "median_rel_upper": 3.0272986709021215,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.4,
+      "s_e": 1.0,
+      "w": 0.6
+     }
+    }
+   },
+   "range_S0_S3": [
+    0.87115,
+    0.9712
+   ],
+   "stress_S4": 0.8681,
+   "scenarios_note": "calibrated here exactly as c2_coverage_sim.calibrate (ZC grid, 100 sims per point, seed [20261201, 3, 0])",
+   "phrase": "nominal 97.5 %, simulated 0.87–0.97 (ZC S0–S3, site-1 layout, 20 000 reps); 0.87 under long memory (S4, d = 0.4)"
+  },
+  "IntrusionDepUpper975": {
+   "kind": "upper_9875",
+   "nominal": 0.9875,
+   "source": "a2p_coverage_sim.json (seed 20261201)",
+   "family": "ZC",
+   "layout": "site-1 csv",
+   "estimand": "theta_A (expected rate over the fixed site-1 layout)",
+   "reps": 20000,
+   "mc_band_at_nominal": [
+    0.9859602271706849,
+    0.9890397728293152
+   ],
+   "by_scenario": {
+    "S0": {
+     "nominal": 0.9875,
+     "coverage": 0.942,
+     "mc_se": 0.001652815779208319,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9859602271706849,
+      0.9890397728293152
+     ],
+     "miss_low": null,
+     "miss_high": 0.058,
+     "coverage_B": 0.942,
+     "median_rel_width": null,
+     "median_rel_upper": 1.6032803941052163,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 1.5,
+      "w": 0.0
+     }
+    },
+    "S1": {
+     "nominal": 0.9875,
+     "coverage": 0.98425,
+     "mc_se": 0.000880395862666336,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9859602271706849,
+      0.9890397728293152
+     ],
+     "miss_low": null,
+     "miss_high": 0.01575,
+     "coverage_B": 0.9785,
+     "median_rel_width": null,
+     "median_rel_upper": 2.5957550206647086,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 0.25,
+      "w": 0.6
+     }
+    },
+    "S2": {
+     "nominal": 0.9875,
+     "coverage": 0.8838,
+     "mc_se": 0.0022660269195223606,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9859602271706849,
+      0.9890397728293152
+     ],
+     "miss_low": null,
+     "miss_high": 0.1162,
+     "coverage_B": 0.8674,
+     "median_rel_width": null,
+     "median_rel_upper": 3.0399509852407656,
+     "reps": 20000,
+     "params": {
+      "kind": "ar1",
+      "par": 0.9,
+      "s_e": 1.5,
+      "w": 0.2
+     }
+    },
+    "S3": {
+     "nominal": 0.9875,
+     "coverage": 0.9557,
+     "mc_se": 0.0014549486245225296,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9859602271706849,
+      0.9890397728293152
+     ],
+     "miss_low": null,
+     "miss_high": 0.0443,
+     "coverage_B": 0.94605,
+     "median_rel_width": null,
+     "median_rel_upper": 2.908343220230767,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.2,
+      "s_e": 0.75,
+      "w": 0.6
+     }
+    },
+    "S4": {
+     "nominal": 0.9875,
+     "coverage": 0.89595,
+     "mc_se": 0.0021589765804658463,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9859602271706849,
+      0.9890397728293152
+     ],
+     "miss_low": null,
+     "miss_high": 0.10405,
+     "coverage_B": 0.8837,
+     "median_rel_width": null,
+     "median_rel_upper": 3.0272986709021215,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.4,
+      "s_e": 1.0,
+      "w": 0.6
+     }
+    }
+   },
+   "range_S0_S3": [
+    0.8838,
+    0.98425
+   ],
+   "stress_S4": 0.89595,
+   "scenarios_note": "calibrated here exactly as c2_coverage_sim.calibrate (ZC grid, 100 sims per point, seed [20261201, 3, 0])",
+   "phrase": "nominal 98.75 % (one-sided upper), simulated 0.88–0.98 (ZC S0–S3, site-1 layout, 20 000 reps); 0.90 under long memory (S4, d = 0.4)"
+  },
+  "PsixCI": {
+   "kind": "two_sided_95",
+   "nominal": 0.95,
+   "source": "a2p_coverage_sim.json (seed 20261201)",
+   "family": "ZC",
+   "layout": "site-1 csv",
+   "estimand": "theta_A (expected rate over the fixed site-1 layout)",
+   "reps": 20000,
+   "mc_band_at_nominal": [
+    0.9469794926420966,
+    0.9530205073579033
+   ],
+   "by_scenario": {
+    "S0": {
+     "nominal": 0.95,
+     "coverage": 0.927,
+     "mc_se": 0.0018394428504305315,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.03165,
+     "miss_high": 0.04135,
+     "coverage_B": 0.927,
+     "median_rel_width": 1.6104587395443921,
+     "median_rel_upper": 2.112004067616885,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 0.25,
+      "w": 0.0
+     }
+    },
+    "S1": {
+     "nominal": 0.95,
+     "coverage": 0.88005,
+     "mc_se": 0.0022974115597776557,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.03125,
+     "miss_high": 0.0887,
+     "coverage_B": 0.88035,
+     "median_rel_width": 3.3707033946913914,
+     "median_rel_upper": 3.6465860944744737,
+     "reps": 20000,
+     "params": {
+      "kind": "white",
+      "par": 0.0,
+      "s_e": 0.25,
+      "w": 0.6
+     }
+    },
+    "S2": {
+     "nominal": 0.95,
+     "coverage": 0.84145,
+     "mc_se": 0.0025827494797211747,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.0332,
+     "miss_high": 0.12535,
+     "coverage_B": 0.8412,
+     "median_rel_width": 3.1882389909707842,
+     "median_rel_upper": 3.4466608895403428,
+     "reps": 20000,
+     "params": {
+      "kind": "ar1",
+      "par": 0.9,
+      "s_e": 1.0,
+      "w": 0.0
+     }
+    },
+    "S3": {
+     "nominal": 0.95,
+     "coverage": 0.8486,
+     "mc_se": 0.0025345417731811007,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.025,
+     "miss_high": 0.1264,
+     "coverage_B": 0.84855,
+     "median_rel_width": 3.3241102359853913,
+     "median_rel_upper": 3.5708676986319334,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.2,
+      "s_e": 0.75,
+      "w": 0.6
+     }
+    },
+    "S4": {
+     "nominal": 0.95,
+     "coverage": 0.7624,
+     "mc_se": 0.00300953684144255,
+     "within_mc_of_nominal": false,
+     "mc_band_at_nominal": [
+      0.9469794926420966,
+      0.9530205073579033
+     ],
+     "miss_low": 0.0674,
+     "miss_high": 0.1702,
+     "coverage_B": 0.7624,
+     "median_rel_width": 3.1376842064289683,
+     "median_rel_upper": 3.4262960936163394,
+     "reps": 20000,
+     "params": {
+      "kind": "arfima",
+      "par": 0.4,
+      "s_e": 0.25,
+      "w": 0.4
+     }
+    }
+   },
+   "range_S0_S3": [
+    0.84145,
+    0.927
+   ],
+   "stress_S4": 0.7624,
+   "scenarios_note": "calibrated here exactly as c2_coverage_sim.calibrate (ZC grid, 100 sims per point, seed [20261201, 2, 0])",
+   "phrase": "nominal 95 %, simulated 0.84–0.93 (ZC S0–S3, site-1 layout, 20 000 reps); 0.76 under long memory (S4, d = 0.4)"
+  }
+ },
+ "comparison": [
+  {
+   "quantity": "Intrusion replay rate, Table~I",
+   "A2": [
+    52.64744775777001,
+    87.17783306293921
+   ],
+   "A2prime": [
+    31.80908382262123,
+    151.67440438609856
+   ],
+   "width_ratio": 3.4712998277935077,
+   "coverage_key": "IntrusionReplay",
+   "note": ""
+  },
+  {
+   "quantity": "Helmet replay rate, Table~I",
+   "A2": [
+    5.72038451063138,
+    11.23772963311722
+   ],
+   "A2prime": [
+    4.175703150943892,
+    16.45573519443864
+   ],
+   "width_ratio": 2.2257139567810786,
+   "coverage_key": "HelmetReplay",
+   "note": ""
+  },
+  {
+   "quantity": "Fall replay rate, Table~I",
+   "A2": [
+    0.47818809516166677,
+    1.8114316487099356
+   ],
+   "A2prime": [
+    0.4943298589948411,
+    2.376262250575536
+   ],
+   "width_ratio": 1.4115443397960983,
+   "coverage_key": "FallReplay",
+   "note": ""
+  },
+  {
+   "quantity": "Deployed intrusion rate, 95 %",
+   "A2": [
+    101.24903025752177,
+    168.50644018122182
+   ],
+   "A2prime": [
+    59.8389210271401,
+    300.3931370223347
+   ],
+   "width_ratio": 3.5766202752691574,
+   "coverage_key": "IntrusionDep95",
+   "note": ""
+  },
+  {
+   "quantity": "Deployed intrusion rate, 97.5 %",
+   "A2": [
+    96.82927189268304,
+    173.73064331807475
+   ],
+   "A2prime": [
+    50.38196701510572,
+    356.77847190811286
+   ],
+   "width_ratio": 3.9842788134183973,
+   "coverage_key": "IntrusionDep975",
+   "note": ""
+  },
+  {
+   "quantity": "Intrusion FAR upper, 97.5 x 97.5 (joint >= 95 %)",
+   "A2": [
+    0.0,
+    8.310518787338745
+   ],
+   "A2prime": [
+    0.0,
+    17.066731217255004
+   ],
+   "width_ratio": 2.0536300625728128,
+   "coverage_key": "IntrusionDepUpper975",
+   "note": "upper limit ratio"
+  },
+  {
+   "quantity": "Intrusion FAR upper, 95 x 95 (joint >= 90 %)",
+   "A2": [
+    0.0,
+    6.2336426927095685
+   ],
+   "A2prime": [
+    0.0,
+    11.112592975826542
+   ],
+   "width_ratio": 1.7826804524460558,
+   "coverage_key": "IntrusionDepUpper95",
+   "note": "upper limit ratio"
+  },
+  {
+   "quantity": "P6 corpus fall rate, theta = 0.525",
+   "A2": [
+    0.25363056717180293,
+    0.8405909539374788
+   ],
+   "A2prime": [
+    0.23853413176789706,
+    1.1512857320595817
+   ],
+   "width_ratio": 1.5550480422047117,
+   "coverage_key": "PsixCI",
+   "note": ""
+  },
+  {
+   "quantity": "P6 prediction interval (registered draw)",
+   "A2": [
+    0.0,
+    1.8920845641793307
+   ],
+   "A2prime": [
+    0.0,
+    1.8920845641793307
+   ],
+   "width_ratio": 1.0,
+   "coverage_key": null,
+   "note": "design-based, unchanged"
+  },
+  {
+   "quantity": "Smoke/fire, running (0 alerts)",
+   "A2": [
+    0.0,
+    0.043934802409897396
+   ],
+   "A2prime": [
+    0.0,
+    0.043934802409897396
+   ],
+   "width_ratio": 1.0,
+   "coverage_key": null,
+   "note": "episode limit unchanged; day level q <= 0.41"
+  }
+ ],
+ "checks": [
+  {
+   "check": "segments = 175 = p1",
+   "ok": true,
+   "detail": 175
+  },
+  {
+   "check": "hours = p1 hours (1e-9)",
+   "ok": true,
+   "detail": [
+    83.96258209375549,
+    83.96258209375551
+   ]
+  },
+  {
+   "check": "G = 7 calendar days, every day observed",
+   "ok": true,
+   "detail": [
+    31,
+    22,
+    8,
+    2,
+    48,
+    51,
+    13
+   ]
+  },
+  {
+   "check": "IntrusionChecker alerts = p1",
+   "ok": true,
+   "detail": [
+    5832,
+    5832
+   ]
+  },
+  {
+   "check": "HelmetChecker alerts = p1",
+   "ok": true,
+   "detail": [
+    696,
+    696
+   ]
+  },
+  {
+   "check": "FallChecker alerts = p1",
+   "ok": true,
+   "detail": [
+    91,
+    91
+   ]
+  },
+  {
+   "check": "deployed intrusion alerts = p1 = generated_counts",
+   "ok": true,
+   "detail": 11257
+  },
+  {
+   "check": "SmokeFireChecker: measured and 0 replay alerts",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "check": "RunningChecker: measured and 0 replay alerts",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "check": "src/theory_numbers.tex ThNIntrusionDepFarHiJoint = theory_numbers.json",
+   "ok": true,
+   "detail": [
+    "8.3105",
+    "8.3105"
+   ]
+  },
+  {
+   "check": "src/theory_numbers.tex ThNIntrusionDepFarHiNinety = theory_numbers.json",
+   "ok": true,
+   "detail": [
+    "6.2336",
+    "6.2336"
+   ]
+  },
+  {
+   "check": "src/theory_numbers.tex ThNPsixCILo = theory_numbers.json",
+   "ok": true,
+   "detail": [
+    "0.254",
+    "0.254"
+   ]
+  },
+  {
+   "check": "src/theory_numbers.tex ThNPsixCIHi = theory_numbers.json",
+   "ok": true,
+   "detail": [
+    "0.841",
+    "0.841"
+   ]
+  },
+  {
+   "check": "src/theory_numbers.tex ThNPsixStratPILo = theory_numbers.json",
+   "ok": true,
+   "detail": [
+    "0.000",
+    "0.000"
+   ]
+  },
+  {
+   "check": "src/theory_numbers.tex ThNPsixStratPIHi = theory_numbers.json",
+   "ok": true,
+   "detail": [
+    "1.892",
+    "1.892"
+   ]
+  },
+  {
+   "check": "src/theory_numbers.tex ThNZeroLimitEpisode = theory_numbers.json",
+   "ok": true,
+   "detail": [
+    "0.0439",
+    "0.0439"
+   ]
+  },
+  {
+   "check": "A1_FALL segments = site-1 segments",
+   "ok": true,
+   "detail": 175
+  },
+  {
+   "check": "A1_FALL '0.45' = Table I FallChecker per segment",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "a2p_site1_segments.csv first 7 columns = c2_site1_segments.csv",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "IntrusionChecker reproduces C2 f' (1e-9)",
+   "ok": true,
+   "detail": [
+    [
+     31.80908382262123,
+     151.67440438609856
+    ],
+    [
+     31.80908382262123,
+     151.67440438609856
+    ]
+   ]
+  },
+  {
+   "check": "IntrusionChecker day_cr bitwise at 95 %",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "IntrusionChecker A2 interval: src/generated_counts.tex = generated_counts.json = p1 (4 dp)",
+   "ok": true,
+   "detail": [
+    [
+     "52.6474",
+     "87.1778"
+    ],
+    [
+     52.6474,
+     87.1778
+    ],
+    [
+     52.64744775777001,
+     87.17783306293921
+    ]
+   ]
+  },
+  {
+   "check": "HelmetChecker reproduces C2 f' (1e-9)",
+   "ok": true,
+   "detail": [
+    [
+     4.175703150943892,
+     16.45573519443864
+    ],
+    [
+     4.175703150943892,
+     16.45573519443864
+    ]
+   ]
+  },
+  {
+   "check": "HelmetChecker day_cr bitwise at 95 %",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "HelmetChecker A2 interval: src/generated_counts.tex = generated_counts.json = p1 (4 dp)",
+   "ok": true,
+   "detail": [
+    [
+     "5.7204",
+     "11.2377"
+    ],
+    [
+     5.7204,
+     11.2377
+    ],
+    [
+     5.72038451063138,
+     11.23772963311722
+    ]
+   ]
+  },
+  {
+   "check": "FallChecker reproduces C2 f' (1e-9)",
+   "ok": true,
+   "detail": [
+    [
+     0.4943298589948411,
+     2.376262250575536
+    ],
+    [
+     0.4943298589948411,
+     2.376262250575536
+    ]
+   ]
+  },
+  {
+   "check": "FallChecker day_cr bitwise at 95 %",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "FallChecker A2 interval: src/generated_counts.tex = generated_counts.json = p1 (4 dp)",
+   "ok": true,
+   "detail": [
+    [
+     "0.4782",
+     "1.8114"
+    ],
+    [
+     0.4782,
+     1.8114
+    ],
+    [
+     0.47818809516166677,
+     1.8114316487099356
+    ]
+   ]
+  },
+  {
+   "check": "deployed 95 % reproduces C2 f' intrusion live (1e-9)",
+   "ok": true,
+   "detail": [
+    [
+     59.8389210271401,
+     300.3931370223347
+    ],
+    [
+     59.8389210271401,
+     300.3931370223347
+    ]
+   ]
+  },
+  {
+   "check": "0/100 labels: p1 = generated_counts",
+   "ok": true,
+   "detail": [
+    0,
+    100
+   ]
+  },
+  {
+   "check": "Wilson 95 % upper: p1 = _common.wilson = generated_counts (4 dp)",
+   "ok": true,
+   "detail": [
+    0.03699349820698568,
+    "0.0370"
+   ]
+  },
+  {
+   "check": "Wilson 97.5 % upper: p1 = _common.wilson(z = Phi^-1(0.9875))",
+   "ok": true,
+   "detail": [
+    0.0478356531042335,
+    2.241402727604947
+   ]
+  },
+  {
+   "check": "A2 FAR values: p1 -> theory_numbers (4 dp)",
+   "ok": true,
+   "detail": [
+    "8.3105",
+    "6.2336"
+   ]
+  },
+  {
+   "check": "P6 data = p6_prediction_interval.json (alerts, hours, rate)",
+   "ok": true,
+   "detail": [
+    44,
+    83.96259444444442
+   ]
+  },
+  {
+   "check": "P6 theta key = \\CntDFivesTheta",
+   "ok": true,
+   "detail": "0.525"
+  },
+  {
+   "check": "VarFactor sqrt(J/n-1) = theory_numbers PsixVarFactor",
+   "ok": true,
+   "detail": 4.568916720624267
+  },
+  {
+   "check": "stored stratified replicates reproduce PI [0, 1.892]",
+   "ok": true,
+   "detail": [
+    0.0,
+    1.8920845641793307
+   ]
+  },
+  {
+   "check": "stored SRS replicates reproduce PI [0, 2.281]",
+   "ok": true,
+   "detail": [
+    0.0,
+    2.2812749778364387
+   ]
+  },
+  {
+   "check": "a2p_coverage_sim used this calibration CSV (sha256)",
+   "ok": true,
+   "detail": [
+    "716b98bb0183d7866ddeede8d86426dc4c958a07fc4fc186e86ea48575edec4d",
+    "716b98bb0183d7866ddeede8d86426dc4c958a07fc4fc186e86ea48575edec4d"
+   ]
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for intrusion_replay S0_iid",
+   "ok": true,
+   "detail": {
+    "channel": "intrusion_replay",
+    "scenario": "S0_iid",
+    "a2p": 0.8977,
+    "a2p_reps": 10000,
+    "c2": 0.906,
+    "c2_reps": 1500,
+    "diff": -0.008299999999999974,
+    "tolerance": 0.02279744723189441,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for intrusion_replay S1_diurnal_day_white",
+   "ok": true,
+   "detail": {
+    "channel": "intrusion_replay",
+    "scenario": "S1_diurnal_day_white",
+    "a2p": 0.9236,
+    "a2p_reps": 10000,
+    "c2": 0.934,
+    "c2_reps": 1500,
+    "diff": -0.010400000000000076,
+    "tolerance": 0.019478529762044453,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for intrusion_replay S2_diurnal_day_AR1",
+   "ok": true,
+   "detail": {
+    "channel": "intrusion_replay",
+    "scenario": "S2_diurnal_day_AR1",
+    "a2p": 0.8706,
+    "a2p_reps": 10000,
+    "c2": 0.8613333333333333,
+    "c2_reps": 1500,
+    "diff": 0.009266666666666756,
+    "tolerance": 0.026761360392108833,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for intrusion_replay S3_diurnal_day_ARFIMA_d0.2",
+   "ok": true,
+   "detail": {
+    "channel": "intrusion_replay",
+    "scenario": "S3_diurnal_day_ARFIMA_d0.2",
+    "a2p": 0.9361,
+    "a2p_reps": 10000,
+    "c2": 0.9486666666666667,
+    "c2_reps": 1500,
+    "diff": -0.012566666666666615,
+    "tolerance": 0.017405230232874817,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for intrusion_replay S4_diurnal_day_ARFIMA_d0.4",
+   "ok": true,
+   "detail": {
+    "channel": "intrusion_replay",
+    "scenario": "S4_diurnal_day_ARFIMA_d0.4",
+    "a2p": 0.8077,
+    "a2p_reps": 10000,
+    "c2": 0.8053333333333333,
+    "c2_reps": 1500,
+    "diff": 0.002366666666666628,
+    "tolerance": 0.030755463923016056,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for helmet_replay S0_iid",
+   "ok": true,
+   "detail": {
+    "channel": "helmet_replay",
+    "scenario": "S0_iid",
+    "a2p": 0.9104,
+    "a2p_reps": 10000,
+    "c2": 0.9153333333333333,
+    "c2_reps": 1500,
+    "diff": -0.004933333333333345,
+    "tolerance": 0.021711034479065378,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for helmet_replay S1_diurnal_day_white",
+   "ok": true,
+   "detail": {
+    "channel": "helmet_replay",
+    "scenario": "S1_diurnal_day_white",
+    "a2p": 0.9382,
+    "a2p_reps": 10000,
+    "c2": 0.9486666666666667,
+    "c2_reps": 1500,
+    "diff": -0.010466666666666624,
+    "tolerance": 0.01736362147993315,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for helmet_replay S2_diurnal_day_AR1",
+   "ok": true,
+   "detail": {
+    "channel": "helmet_replay",
+    "scenario": "S2_diurnal_day_AR1",
+    "a2p": 0.9039,
+    "a2p_reps": 10000,
+    "c2": 0.9073333333333333,
+    "c2_reps": 1500,
+    "diff": -0.0034333333333332883,
+    "tolerance": 0.02258563791647466,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for helmet_replay S3_diurnal_day_ARFIMA_d0.2",
+   "ok": true,
+   "detail": {
+    "channel": "helmet_replay",
+    "scenario": "S3_diurnal_day_ARFIMA_d0.2",
+    "a2p": 0.903,
+    "a2p_reps": 10000,
+    "c2": 0.9073333333333333,
+    "c2_reps": 1500,
+    "diff": -0.0043333333333333,
+    "tolerance": 0.02259830198937457,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  },
+  {
+   "check": "a2p sim reproduces C2 coverage for helmet_replay S4_diurnal_day_ARFIMA_d0.4",
+   "ok": true,
+   "detail": {
+    "channel": "helmet_replay",
+    "scenario": "S4_diurnal_day_ARFIMA_d0.4",
+    "a2p": 0.7075,
+    "a2p_reps": 10000,
+    "c2": 0.6993333333333334,
+    "c2_reps": 1500,
+    "diff": 0.008166666666666655,
+    "tolerance": 0.035603088515647856,
+    "z": 2.807033768343811,
+    "agree": true
+   }
+  }
+ ],
+ "verdict": "OK",
+ "coverage_status": "complete"
+}

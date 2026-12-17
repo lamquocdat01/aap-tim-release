@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-17",
+ "plan": "RUNNING_REPLAY_TEST_PLAN.md",
+ "clips": 16,
+ "videos": 14,
+ "armA_detected": 0,
+ "armB_detected": 0,
+ "armA_alerts": 0,
+ "armB_alerts": 0,
+ "outcome": "0/0: inconclusive",
+ "cliplist_sha256": "8f55b69cfe56ba0999cd7671b24791f38d33cc5992f0e8b55eaaeb218900662c",
+ "outputs_sha256sums_sha256": "aea6acedd34ed14f23a3ef8d78ecc381533b829aa7ba16ebfd9bd8d4f9f7361b"
+}

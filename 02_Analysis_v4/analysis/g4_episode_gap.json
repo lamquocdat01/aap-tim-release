@@ -1,0 +1,345 @@
+{
+ "check": "G4 episode gap rule (site 1)",
+ "date": "2026-11-29",
+ "k_hat_intrusion": {
+  "segment": {
+   "replay_positive": 69,
+   "also_live_positive": 69,
+   "frac": 1.0,
+   "k_hat": 1.0,
+   "frac_lower95_cp": 0.9575125894514063,
+   "k_upper95": 1.0443726913010474
+  },
+  "day": {
+   "replay_positive": 6,
+   "also_live_positive": 6,
+   "frac": 1.0,
+   "k_hat": 1.0,
+   "frac_lower95_cp": 0.6069622310029172,
+   "k_upper95": 1.6475489724420658
+  }
+ },
+ "rule": "g = smallest of [30, 60, 120, 300, 600] that is >= max over streams of the exponential-mixture bout criterion t_c (Slater & Lester 1982; Sibly et al. 1990; ML fit, Langton et al. 1995) and >= 2 x 30 s cooldown",
+ "streams": {
+  "intrusion_live": {
+   "alerts": 11257,
+   "gaps": 11185,
+   "gap_quantiles_s": {
+    "p10": 1.0,
+    "p25": 2.0,
+    "p50": 4.0,
+    "p75": 9.0,
+    "p90": 18.0
+   },
+   "frac_gaps_le": {
+    "1": 0.23978542691104157,
+    "5": 0.6115333035315155,
+    "10": 0.7974072418417524,
+    "30": 0.9546714349575324,
+    "31": 0.957532409476978,
+    "60": 0.9857845328565042,
+    "120": 0.9964237818506929,
+    "300": 0.9992847563701386,
+    "600": 0.999731783638802,
+    "1800": 1.0
+   },
+   "exp_mixture": {
+    "p_fast": 0.8839955733750932,
+    "mean_fast_s": 5.153331676321711,
+    "mean_slow_s": 33.791195878800984,
+    "loglik": -33568.49626300612
+   },
+   "bci_s": 23.78379237329028,
+   "lognormal_mixture": {
+    "w_short": 0.16339110135063864,
+    "mu_short_log10": -0.10995601784450393,
+    "sd_short": 0.15861479203861692,
+    "mu_long_log10": 0.7253146356716739,
+    "sd_long": 0.45588910610041955,
+    "crossing_s": 1.1250317939954357
+   },
+   "kde_antimode_s": {
+    "antimode_s": 1.4454397707459277,
+    "modes_s": [
+     1.0,
+     4.841723675840994
+    ]
+   },
+   "replay_cooldown_echo_s": null
+  },
+  "intrusion_replay": {
+   "alerts": 5832,
+   "gaps": 5763,
+   "gap_quantiles_s": {
+    "p10": 0.7999999999999545,
+    "p25": 2.4199999999999022,
+    "p50": 7.25,
+    "p75": 19.47999999999999,
+    "p90": 32.04799999999998
+   },
+   "frac_gaps_le": {
+    "1": 0.12701717855283706,
+    "5": 0.40412979351032446,
+    "10": 0.5842443171959049,
+    "30": 0.8509456880097171,
+    "31": 0.8875585632483082,
+    "60": 0.9663369772687836,
+    "120": 0.9864653826132223,
+    "300": 0.9975707096998091,
+    "600": 0.9991323963213604,
+    "1800": 1.0
+   },
+   "exp_mixture": {
+    "p_fast": 0.9477973217368776,
+    "mean_fast_s": 11.40886782277557,
+    "mean_slow_s": 100.29305910288991,
+    "loglik": -21007.537435102713
+   },
+   "bci_s": 65.30240041649164,
+   "lognormal_mixture": {
+    "w_short": 0.07341563364914595,
+    "mu_short_log10": -0.3006871060056377,
+    "sd_short": 0.02,
+    "mu_long_log10": 0.8955148034159117,
+    "sd_long": 0.5479629512443941,
+    "crossing_s": 0.5598067582479499
+   },
+   "kde_antimode_s": {
+    "antimode_s": 16.218100973589298,
+    "modes_s": [
+     9.01571137605957,
+     26.302679918953814
+    ]
+   },
+   "replay_cooldown_echo_s": [
+    30.0
+   ]
+  },
+  "helmet_replay": {
+   "alerts": 696,
+   "gaps": 639,
+   "gap_quantiles_s": {
+    "p10": 5.439999999999986,
+    "p25": 15.635000000000048,
+    "p50": 34.45,
+    "p75": 80.73500000000001,
+    "p90": 195.65000000000003
+   },
+   "frac_gaps_le": {
+    "1": 0.003129890453834116,
+    "5": 0.09546165884194054,
+    "10": 0.18779342723004694,
+    "30": 0.3974960876369327,
+    "31": 0.4428794992175274,
+    "60": 0.6682316118935837,
+    "120": 0.8262910798122066,
+    "300": 0.9420970266040689,
+    "600": 0.9921752738654147,
+    "1800": 1.0
+   },
+   "exp_mixture": {
+    "p_fast": 0.7254555806580096,
+    "mean_fast_s": 37.11656818163321,
+    "mean_slow_s": 184.35832301785962,
+    "loglik": -3354.206980491629
+   },
+   "bci_s": 119.64464082197875,
+   "lognormal_mixture": {
+    "w_short": 0.08923035735116272,
+    "mu_short_log10": 0.50067460217997,
+    "sd_short": 0.2909626146174888,
+    "mu_long_log10": 1.63577720865746,
+    "sd_long": 0.5043527206529081,
+    "crossing_s": 4.476746203035901
+   },
+   "kde_antimode_s": null,
+   "replay_cooldown_echo_s": [
+    30.0
+   ]
+  },
+  "fall_replay": {
+   "alerts": 91,
+   "gaps": 74,
+   "gap_quantiles_s": {
+    "p10": 21.808000000000085,
+    "p25": 33.55500000000002,
+    "p50": 51.92500000000007,
+    "p75": 98.22750000000002,
+    "p90": 198.05100000000007
+   },
+   "frac_gaps_le": {
+    "1": 0.0,
+    "5": 0.013513513513513514,
+    "10": 0.04054054054054054,
+    "30": 0.17567567567567569,
+    "31": 0.1891891891891892,
+    "60": 0.5945945945945946,
+    "120": 0.8108108108108109,
+    "300": 0.918918918918919,
+    "600": 0.972972972972973,
+    "1800": 1.0
+   },
+   "exp_mixture": {
+    "p_fast": 0.8542689814700427,
+    "mean_fast_s": 63.18919495281516,
+    "mean_slow_s": 362.55130761627163,
+    "loglik": -412.0579389105123
+   },
+   "bci_s": 269.03238878129076,
+   "lognormal_mixture": {
+    "w_short": 0.3527390641002638,
+    "mu_short_log10": 1.5734231457091792,
+    "sd_short": 0.13363723928946744,
+    "mu_long_log10": 1.8816762924823989,
+    "sd_long": 0.5029580964319791,
+    "crossing_s": 54.712389966433754
+   },
+   "kde_antimode_s": null,
+   "replay_cooldown_echo_s": [
+    30.0
+   ]
+  }
+ },
+ "max_bci_s": 269.03238878129076,
+ "cooldown_floor_s": 60.0,
+ "g_star_s": 300,
+ "grid": {
+  "30": {
+   "intrusion_live_episodes": 579,
+   "intrusion_replay_episodes": 928,
+   "ratio_live_over_replay": 0.6239224137931034,
+   "ci95_segment_bootstrap": [
+    0.5503875968992248,
+    0.7027896995708155
+   ],
+   "ci_dayCR_t_log": [
+    0.4682499646288273,
+    0.8284798901338964
+   ],
+   "G_days": 6,
+   "replay_episodes_with_live_alert_frac": 0.8545258620689655,
+   "attribution_delta_s": 10.0,
+   "helmet_replay_episodes": 442,
+   "fall_replay_episodes": 78,
+   "is_cooldown_artefact": true,
+   "k_hat_episode": 1.1702395964691046,
+   "k_upper95_episode": 1.1988759469846573
+  },
+  "60": {
+   "intrusion_live_episodes": 231,
+   "intrusion_replay_episodes": 263,
+   "ratio_live_over_replay": 0.8783269961977186,
+   "ci95_segment_bootstrap": [
+    0.7681660899653979,
+    1.0
+   ],
+   "ci_dayCR_t_log": [
+    0.6805137946184251,
+    1.1238471327027193
+   ],
+   "G_days": 6,
+   "replay_episodes_with_live_alert_frac": 0.9581749049429658,
+   "attribution_delta_s": 10.0,
+   "helmet_replay_episodes": 269,
+   "fall_replay_episodes": 47,
+   "is_cooldown_artefact": false,
+   "k_hat_episode": 1.0436507936507937,
+   "k_upper95_episode": 1.0732850139909504
+  },
+  "120": {
+   "intrusion_live_episodes": 112,
+   "intrusion_replay_episodes": 147,
+   "ratio_live_over_replay": 0.7619047619047619,
+   "ci95_segment_bootstrap": [
+    0.6609195402298851,
+    0.875
+   ],
+   "ci_dayCR_t_log": [
+    0.654052022327406,
+    0.8717641297339501
+   ],
+   "G_days": 6,
+   "replay_episodes_with_live_alert_frac": 0.9795918367346939,
+   "attribution_delta_s": 10.0,
+   "helmet_replay_episodes": 168,
+   "fall_replay_episodes": 31,
+   "is_cooldown_artefact": false,
+   "k_hat_episode": 1.0208333333333333,
+   "k_upper95_episode": 1.054739428231164
+  },
+  "300": {
+   "intrusion_live_episodes": 80,
+   "intrusion_replay_episodes": 83,
+   "ratio_live_over_replay": 0.963855421686747,
+   "ci95_segment_bootstrap": [
+    0.8875,
+    1.0547945205479452
+   ],
+   "ci_dayCR_t_log": [
+    0.9190606594511362,
+    0.9857205742623548
+   ],
+   "G_days": 6,
+   "replay_episodes_with_live_alert_frac": 1.0,
+   "attribution_delta_s": 10.0,
+   "helmet_replay_episodes": 94,
+   "fall_replay_episodes": 23,
+   "is_cooldown_artefact": false,
+   "k_hat_episode": 1.0,
+   "k_upper95_episode": 1.0367524257676624
+  },
+  "600": {
+   "intrusion_live_episodes": 75,
+   "intrusion_replay_episodes": 74,
+   "ratio_live_over_replay": 1.0135135135135136,
+   "ci95_segment_bootstrap": [
+    0.9560439560439561,
+    1.0789473684210527
+   ],
+   "ci_dayCR_t_log": [
+    0.9476071638808051,
+    1.0552896159043654
+   ],
+   "G_days": 6,
+   "replay_episodes_with_live_alert_frac": 1.0,
+   "attribution_delta_s": 10.0,
+   "helmet_replay_episodes": 62,
+   "fall_replay_episodes": 19,
+   "is_cooldown_artefact": false,
+   "k_hat_episode": 1.0,
+   "k_upper95_episode": 1.0413134703520766
+  }
+ },
+ "segments": 175,
+ "days": [
+  "2026-08-27",
+  "2026-08-28",
+  "2026-08-29",
+  "2026-08-30",
+  "2026-08-31",
+  "2026-09-01",
+  "2026-09-02"
+ ],
+ "live_window": {
+  "window_start": "2026-08-27T09:23:00+07:00",
+  "window_end": "2026-09-02T06:28:06.775260+07:00",
+  "window_wall_h": 141.08521535,
+  "gap_h": 57.134692302222184,
+  "n_gaps_gt_60s": 4,
+  "largest_gaps_h": [
+   32.615,
+   24.281,
+   0.102
+  ],
+  "overlap_s": 43.41255900000001,
+  "n_overlaps": 64,
+  "live_in_window": 11317,
+  "live_in_gaps": 60
+ },
+ "seed": 20261129,
+ "inputs": {
+  "runs": "<project>\\01_Measurement\\runs\\m1",
+  "live_index": "<project>\\01_Measurement\\analysis\\live_alert_index_20260902.csv",
+  "live_index_sha256": "7a3b46d2efc27912f42b784ea1fa17775f338ee1f3c743aca03c62e594fb9ba4"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "check": "P5 declared vs observed",
+ "mechanisms": [
+  {
+   "id": "SM1",
+   "known_issue": "MEAS-2",
+   "declared": "the camera is alive",
+   "observed": "liveness true and a frame counter rising at 30.3 Hz through a 3 h 20 min outage with no frames arriving",
+   "evidence": "28/08 10:53-14:13; /health status ok, pipelines.stalled 0, live true, last_frame_age_ms 23",
+   "in_main_table_v5": "y",
+   "signal_exported": "no",
+   "why": "liveness 'true' and a rising frame counter were the exported signals, and both stayed healthy through the outage, so what was exported could not tell 'running' from 'running on no frames'",
+   "breaks_equivalence_by": "(a) a decoded-frame counter tied to frames actually decoded, not to a clock",
+   "threatens": "observation time T, hence every FAR denominator"
+  },
+  {
+   "id": "SM2",
+   "known_issue": "PROD-6",
+   "declared": "the interface says which detection channels are switched off, and when",
+   "observed": "the operator disabled most channels deliberately, and nothing recorded that: no timestamp, no audit entry, a per-module setting stored and read per camera while the interface still displays it per module, and one channel silent for 87 days with no signal distinguishing off from broken",
+   "evidence": "HelmetChecker last alerted 2026-06-07; db_sync.py reads module_config[*], its own comment calling that a bug; operator's stated reasons recorded separately as testimony",
+   "in_main_table_v5": "y",
+   "signal_exported": "no",
+   "why": "no timestamp, no audit entry; per-camera setting while the UI shows per-module; 87 days silent with nothing distinguishing off from broken",
+   "breaks_equivalence_by": "(a) per-channel instantiation flag + config-change log; (b) replay with known positives (Part 2)",
+   "threatens": "the Z1/Z2 status of every zero channel"
+  },
+  {
+   "id": "SM3",
+   "known_issue": "PROD-5",
+   "declared": "an audit trail for destructive actions",
+   "observed": "an audit table with columns for actor, action, old and new value; a bulk delete of event rows left no entry in it",
+   "evidence": "event history deleted through the web interface 02/09; audit_logs has never received a row",
+   "in_main_table_v5": "y",
+   "signal_exported": "no",
+   "why": "the audit table exists but never received a row; the bulk delete was invisible",
+   "breaks_equivalence_by": "(a) append-only audit with a row counter exported",
+   "threatens": "integrity of the alert record (counts)"
+  },
+  {
+   "id": "SM4",
+   "known_issue": "ENV-3",
+   "declared": "log rotation as configured in /etc/logrotate.d",
+   "observed": "logrotate is not installed on the machine and the configuration is orphaned",
+   "evidence": "/etc/logrotate.d/ populated; dpkg has no logrotate; no rotated file on disk",
+   "in_main_table_v5": "n",
+   "signal_exported": "no",
+   "why": "configuration present, binary absent; nothing reports the mismatch",
+   "breaks_equivalence_by": "(a) runtime self-report of installed components",
+   "threatens": "retention of the raw logs the counts are rebuilt from"
+  },
+  {
+   "id": "SM5",
+   "known_issue": "PROD-4",
+   "declared": "alert snapshots retained under a retention policy",
+   "observed": "two full-size copies of every snapshot are written and nothing deletes either",
+   "evidence": "disk audit 02/09; both copies present for every alert in the index",
+   "in_main_table_v5": "n",
+   "signal_exported": "no",
+   "why": "two copies written, neither deleted; no retention metric exported",
+   "breaks_equivalence_by": "(a) retention / disk metric with policy echo",
+   "threatens": "instrument availability (disk exhaustion ends observation)"
+  },
+  {
+   "id": "SM6",
+   "known_issue": "ENV-2",
+   "declared": "an alert when the camera leaves the network",
+   "observed": "cameras.status stayed online with last_seen NULL and no notification of any kind was sent",
+   "evidence": "28/08 10:53; ARP FAILED, no route to host, DB row unchanged for 3 h 20 min",
+   "in_main_table_v5": "n",
+   "signal_exported": "no",
+   "why": "camera row stayed 'online' with last_seen NULL; no notification sent",
+   "breaks_equivalence_by": "(a) reachability probe independent of the DB row",
+   "threatens": "observation time T"
+  },
+  {
+   "id": "SM7",
+   "known_issue": "MEAS-4",
+   "declared": "the dashboard reports the system it is running on",
+   "observed": "four labels state something the deployment is not: the wrong Jetson model, an accuracy figure from a superseded version, a dead metric with no source, and free disk 11 GB higher than df",
+   "evidence": "28/08, dashboard compared against tegrastats, /proc, df and the Layer-1 logs",
+   "in_main_table_v5": "n",
+   "signal_exported": "no",
+   "why": "four dashboard labels contradicted tegrastats, /proc, df and the logs",
+   "breaks_equivalence_by": "(a) runtime config hash + operating-point echo",
+   "threatens": "identity of the instrument the numbers describe"
+  }
+ ],
+ "n_mechanisms": 7,
+ "n_exporting_a_distinguishing_signal": 0,
+ "probe_b": {
+  "HelmetChecker": {
+   "deployed_alerts": 0,
+   "replay_alerts": 696,
+   "replay_rate": 8.289406812463467,
+   "replay_ci95": [
+    5.7204,
+    11.2377
+   ],
+   "segments_carrying": 57,
+   "log10_P0_poisson_at_lower_limit": -208.59144622732993,
+   "bootstrap_P0": 0.0,
+   "bootstrap_reps": 20000,
+   "overstatement_margin_alpha05": 160.32793011884036,
+   "bootstrap_P0_bound": "< 5e-05",
+   "verdict": "Z2-at-shipped-operating-point rejected"
+  },
+  "FallChecker": {
+   "deployed_alerts": 0,
+   "replay_alerts": 91,
+   "replay_rate": 1.0838161205950796,
+   "replay_ci95": [
+    0.4782,
+    1.8114
+   ],
+   "segments_carrying": 17,
+   "log10_P0_poisson_at_lower_limit": -17.437317248078664,
+   "bootstrap_P0": 0.0,
+   "bootstrap_reps": 20000,
+   "overstatement_margin_alpha05": 13.402701940918375,
+   "bootstrap_P0_bound": "< 5e-05",
+   "verdict": "Z2-at-shipped-operating-point rejected"
+  }
+ },
+ "hours": 83.96258209375551,
+ "reading": "Probe (b) rejects 'instantiated at the shipped operating point' for both channels; it cannot separate 'not instantiated' (Z1) from 'instantiated at some other operating point' (Z2'). Only an exported operating-point echo or instantiation flag -- condition (a) -- can, and SM2 shows none exists.",
+ "provenance": [
+  {
+   "file": "01_Measurement/analysis/silent_mechanisms.csv",
+   "sha256": "22e3d749b62acd4533da3cf61a7371b7b710ef17ec31ad5abdb3afcc3fba816e",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/generated_counts.json",
+   "sha256": "f3909e378a2234901db22b54ad6a20694e42ccad321ce694cd2437e323b79a3c",
+   "links_md": "matches LINKS.md"
+  }
+ ]
+}

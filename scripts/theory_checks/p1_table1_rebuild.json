@@ -1,0 +1,384 @@
+{
+ "check": "P1 Table I rebuild",
+ "segments": 175,
+ "hours": 83.96258209375551,
+ "substituted_segments": 11,
+ "native_segments": 164,
+ "segments_without_csv": [],
+ "table": {
+  "IntrusionChecker": {
+   "alerts": 5832,
+   "rate": 69.45951225615939,
+   "measured": true,
+   "deployed_alerts": 11257,
+   "deployed_rate": 134.0716,
+   "interval": [
+    52.64744775777001,
+    87.17783306293921
+   ]
+  },
+  "HelmetChecker": {
+   "alerts": 696,
+   "rate": 8.289406812463467,
+   "measured": true,
+   "deployed_alerts": 0,
+   "deployed_rate": 0.0,
+   "interval": [
+    5.72038451063138,
+    11.23772963311722
+   ]
+  },
+  "FallChecker": {
+   "alerts": 91,
+   "rate": 1.0838161205950796,
+   "measured": true,
+   "deployed_alerts": 0,
+   "deployed_rate": 0.0,
+   "interval": [
+    0.47818809516166677,
+    1.8114316487099356
+   ]
+  },
+  "SmokeFireChecker": {
+   "alerts": 0,
+   "rate": 0.0,
+   "measured": true,
+   "deployed_alerts": 0,
+   "deployed_rate": 0.0,
+   "interval": [
+    0.0,
+    0.043934802409897375
+   ],
+   "interval_one_sided_rule_of_three": 0.03567937286884356,
+   "zero_kind": "Z2: instantiated, 0 alerts -- Poisson bound"
+  },
+  "RunningChecker": {
+   "alerts": 0,
+   "rate": 0.0,
+   "measured": true,
+   "deployed_alerts": 0,
+   "deployed_rate": 0.0,
+   "interval": [
+    0.0,
+    0.043934802409897375
+   ],
+   "interval_one_sided_rule_of_three": 0.03567937286884356,
+   "zero_kind": "Z2: instantiated, 0 alerts -- Poisson bound"
+  },
+  "EnhancedHelmetChecker": {
+   "alerts": 0,
+   "rate": 0.0,
+   "measured": false,
+   "deployed_alerts": 0,
+   "deployed_rate": 0.0,
+   "interval": null,
+   "zero_kind": "Z1: not instantiated -- no rate, no bound"
+  },
+  "ForkliftSpeedChecker": {
+   "alerts": 0,
+   "rate": 0.0,
+   "measured": false,
+   "deployed_alerts": 0,
+   "deployed_rate": 0.0,
+   "interval": null,
+   "zero_kind": "Z1: not instantiated -- no rate, no bound"
+  }
+ },
+ "intrusion_far": {
+  "deployed_basis": {
+   "deployed_alerts": 11257,
+   "deployed_rate": 134.07162713778914,
+   "deployed_rate_ci95": [
+    101.24903025752177,
+    168.50644018122182
+   ],
+   "deployed_rate_ci97_5": [
+    96.82927189268304,
+    173.73064331807475
+   ],
+   "far_point": 0.0,
+   "far_upper_product_of_95": 6.2336426927095685,
+   "far_upper_joint95_bonferroni": 8.310518787338745,
+   "v5_printed_upper": 6.2455,
+   "v5_method": "deployed-rate 95 % upper (block bootstrap, seed 20260910) x Wilson 95 % upper: joint coverage >= 90 % only"
+  },
+  "fp_labelled": 100,
+  "fp_count": 0,
+  "fp_fraction": 0.0,
+  "fp_wilson95": [
+   3.469446951953614e-18,
+   0.03699349820698568
+  ],
+  "fp_wilson97_5": [
+   0.0,
+   0.0478356531042335
+  ],
+  "far_point": 0.0,
+  "far_upper_product_of_95": 3.2250130111027384,
+  "far_upper_joint95_bonferroni": 4.3127928989245,
+  "rate_bootstrap_97_5": [
+   50.468989444795746,
+   90.15854533284951
+  ],
+  "note": "Product of two 95 % upper limits covers jointly at >= 90 %; the Bonferroni version uses 97.5 % components and covers at >= 95 %."
+ },
+ "comparisons": [
+  {
+   "quantity": "segments",
+   "rebuilt": 175,
+   "generated_counts": 175,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "pooled hours",
+   "rebuilt": 83.962582,
+   "generated_counts": 83.9626,
+   "abs_diff": 1.8e-05,
+   "ok": true
+  },
+  {
+   "quantity": "insitu hours (corpus table)",
+   "rebuilt": 83.962582,
+   "generated_counts": 83.9626,
+   "abs_diff": 1.8e-05,
+   "ok": true
+  },
+  {
+   "quantity": "zero-count upper limit (two-sided 95 %)",
+   "rebuilt": 0.043935,
+   "generated_counts": 0.0439,
+   "abs_diff": 3.5e-05,
+   "ok": true
+  },
+  {
+   "quantity": "IntrusionChecker alerts",
+   "rebuilt": 5832,
+   "generated_counts": 5832,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "IntrusionChecker rate",
+   "rebuilt": 69.459512,
+   "generated_counts": 69.4595,
+   "abs_diff": 1.2e-05,
+   "ok": true
+  },
+  {
+   "quantity": "IntrusionChecker deployed rate",
+   "rebuilt": 134.071627,
+   "generated_counts": 134.0716,
+   "abs_diff": 2.7e-05,
+   "ok": true
+  },
+  {
+   "quantity": "IntrusionChecker CI lo",
+   "rebuilt": 52.647448,
+   "generated_counts": 52.6474,
+   "abs_diff": 4.8e-05,
+   "ok": true
+  },
+  {
+   "quantity": "IntrusionChecker CI hi",
+   "rebuilt": 87.177833,
+   "generated_counts": 87.1778,
+   "abs_diff": 3.3e-05,
+   "ok": true
+  },
+  {
+   "quantity": "HelmetChecker alerts",
+   "rebuilt": 696,
+   "generated_counts": 696,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "HelmetChecker rate",
+   "rebuilt": 8.289407,
+   "generated_counts": 8.2894,
+   "abs_diff": 7e-06,
+   "ok": true
+  },
+  {
+   "quantity": "HelmetChecker deployed rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "HelmetChecker CI lo",
+   "rebuilt": 5.720385,
+   "generated_counts": 5.7204,
+   "abs_diff": 1.5e-05,
+   "ok": true
+  },
+  {
+   "quantity": "HelmetChecker CI hi",
+   "rebuilt": 11.23773,
+   "generated_counts": 11.2377,
+   "abs_diff": 3e-05,
+   "ok": true
+  },
+  {
+   "quantity": "FallChecker alerts",
+   "rebuilt": 91,
+   "generated_counts": 91,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "FallChecker rate",
+   "rebuilt": 1.083816,
+   "generated_counts": 1.0838,
+   "abs_diff": 1.6e-05,
+   "ok": true
+  },
+  {
+   "quantity": "FallChecker deployed rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "FallChecker CI lo",
+   "rebuilt": 0.478188,
+   "generated_counts": 0.4782,
+   "abs_diff": 1.2e-05,
+   "ok": true
+  },
+  {
+   "quantity": "FallChecker CI hi",
+   "rebuilt": 1.811432,
+   "generated_counts": 1.8114,
+   "abs_diff": 3.2e-05,
+   "ok": true
+  },
+  {
+   "quantity": "SmokeFireChecker alerts",
+   "rebuilt": 0,
+   "generated_counts": 0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "SmokeFireChecker rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "SmokeFireChecker deployed rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "SmokeFireChecker CI hi",
+   "rebuilt": 0.043935,
+   "generated_counts": 0.0439,
+   "abs_diff": 3.5e-05,
+   "ok": true
+  },
+  {
+   "quantity": "RunningChecker alerts",
+   "rebuilt": 0,
+   "generated_counts": 0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "RunningChecker rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "RunningChecker deployed rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "RunningChecker CI hi",
+   "rebuilt": 0.043935,
+   "generated_counts": 0.0439,
+   "abs_diff": 3.5e-05,
+   "ok": true
+  },
+  {
+   "quantity": "EnhancedHelmetChecker alerts",
+   "rebuilt": 0,
+   "generated_counts": 0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "EnhancedHelmetChecker rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "EnhancedHelmetChecker deployed rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "ForkliftSpeedChecker alerts",
+   "rebuilt": 0,
+   "generated_counts": 0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "ForkliftSpeedChecker rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "ForkliftSpeedChecker deployed rate",
+   "rebuilt": 0.0,
+   "generated_counts": 0.0,
+   "abs_diff": 0.0,
+   "ok": true
+  },
+  {
+   "quantity": "intrusion FP fraction Wilson hi",
+   "rebuilt": 0.036993,
+   "generated_counts": "0.0370",
+   "abs_diff": 7e-06,
+   "ok": true
+  }
+ ],
+ "fails": [],
+ "verdict": "MATCH",
+ "zero_count_conventions": {
+  "two_sided_95": 0.043934802409897375,
+  "one_sided_95_rule_of_three": 0.03567937286884356,
+  "literal_3_over_T": 0.035730201777859766
+ },
+ "provenance": [
+  {
+   "file": "01_Measurement/generated_counts.json",
+   "sha256": "f3909e378a2234901db22b54ad6a20694e42ccad321ce694cd2437e323b79a3c",
+   "links_md": "matches LINKS.md"
+  },
+  {
+   "file": "01_Measurement/analysis/tier0/duration_corrections.json",
+   "sha256": "4a6391e2f5c273e48a3119ab4067d046fb9e38396a1595a23934d2d40af228d1",
+   "links_md": "not listed"
+  }
+ ]
+}

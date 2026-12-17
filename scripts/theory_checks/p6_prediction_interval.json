@@ -1,0 +1,88 @@
+{
+ "check": "P6 CI vs PI",
+ "seed": 20260911,
+ "replicates": 20000,
+ "theta": 0.525,
+ "numpy": "1.26.4",
+ "segments": 175,
+ "corpus_alerts": 44,
+ "corpus_hours": 83.96259444444442,
+ "corpus_rate": 0.5240428823231934,
+ "corpus_ci95": [
+  0.25363056717180293,
+  0.8405909539374788
+ ],
+ "registered_ci95_e12": [
+  0.2512085757557011,
+  0.8435723061070054
+ ],
+ "pi95_8seg": [
+  0.0,
+  2.2812749778364387
+ ],
+ "observed_d5s_oos": 1.7538,
+ "observed_from_counts": "1.7538",
+ "d5s_oos_alerts": 7,
+ "d5s_oos_hours": "3.9914",
+ "d5s_oos_boot": "[0.000, 5.283]",
+ "d5s_oos_pzero": "33.88",
+ "p_rate_ge_observed_pct": 6.05,
+ "p_rate_zero_pct": 45.86,
+ "a1_on_verify_sample": {
+  "segments": 8,
+  "alerts": 6,
+  "hours": 3.991430555555556,
+  "rate": 1.503220441014256
+ },
+ "observed_in_PI": "IN",
+ "expected_22_10": {
+  "ci": [
+   0.254,
+   0.841
+  ],
+  "pi": [
+   0.0,
+   2.281
+  ],
+  "p_ge": 6.1,
+  "p0": 45.9,
+  "a1_verify": 1.503
+ },
+ "got_rounded": {
+  "ci": [
+   0.254,
+   0.841
+  ],
+  "pi": [
+   0.0,
+   2.281
+  ],
+  "p_ge": 6.1,
+  "p0": 45.9,
+  "a1_verify": 1.503
+ },
+ "deviations": {},
+ "provenance": [
+  {
+   "file": "01_Measurement/analysis/e12/A1_FALL_BY_SEGMENT.json",
+   "sha256": "84a6f7e8bd171e2599dcaa594756c77eb04298467669e3f54078ebf6ca0e3743",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/ops/samples/verify_sample_4h.list",
+   "sha256": "e5d2e9e6ee11db6611f1e46f32e36b8945eaf963f3d849d62f97d7464f3cb4da",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/analysis/e12/E12_COST_AXIS.json",
+   "sha256": "38f2b9196c329abf448f3464dd3767f430cb0f23a34b1dcca22dffc4c5662972",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/generated_counts.json",
+   "sha256": "f3909e378a2234901db22b54ad6a20694e42ccad321ce694cd2437e323b79a3c",
+   "links_md": "matches LINKS.md"
+  }
+ ],
+ "verdict": "REPRODUCED"
+}

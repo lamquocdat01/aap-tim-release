@@ -1,0 +1,78 @@
+{
+ "check": "c2_dependence.py (frozen) on site 2",
+ "seed": 20261129,
+ "segments": 336,
+ "hours": 162.443087,
+ "days": 15,
+ "segments_per_day_max": 24,
+ "channels": {
+  "intrusion_live": {
+   "lag1": 0.5442565875467502,
+   "clock_24h": 0.04935586002800499,
+   "pairs_24h": 311,
+   "pw_block_stationary": 12.887661319619287,
+   "pw_block_circular": 14.752689465771866,
+   "ljung_box24_p": 0.0002,
+   "day_rate_lag1": -0.17550637149347306,
+   "day_cr_log": [
+    28.228284363746948,
+    60.968282493898116
+   ]
+  },
+  "helmet_live": {
+   "lag1": 0.5985305306613503,
+   "clock_24h": 0.012441640149728503,
+   "pairs_24h": 311,
+   "pw_block_stationary": 8.794949096128269,
+   "pw_block_circular": 10.067703492869583,
+   "ljung_box24_p": 0.0002,
+   "day_rate_lag1": -0.08646382968974863,
+   "day_cr_log": [
+    8.768781856680114,
+    20.67073083517416
+   ]
+  },
+  "fall_live": {
+   "lag1": 0.06181991918370862,
+   "clock_24h": -0.028178831023540418,
+   "pairs_24h": 311,
+   "pw_block_stationary": 1.0,
+   "pw_block_circular": 1.0,
+   "ljung_box24_p": 0.9834,
+   "day_rate_lag1": 0.08912802267233741,
+   "day_cr_log": [
+    0.08597527966083704,
+    0.2331737228867539
+   ]
+  }
+ },
+ "days_without_alert": {
+  "intrusion": {
+   "days": 0,
+   "day_numbers": []
+  },
+  "helmet": {
+   "days": 1,
+   "day_numbers": [
+    15
+   ]
+  },
+  "fall": {
+   "days": 6,
+   "day_numbers": [
+    4,
+    5,
+    9,
+    10,
+    12,
+    15
+   ]
+  }
+ },
+ "last_day_hours": 0.49956888887617323,
+ "stall_health": {
+  "samples": 5,
+  "all_connected": true,
+  "sampling_s": 60
+ }
+}

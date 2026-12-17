@@ -1,0 +1,74 @@
+{
+ "check": "KI-alpha1",
+ "same_segment_set": true,
+ "max_hours_diff": 1.3708043981597307e-06,
+ "segments_with_different_counts": [],
+ "alerts": 91,
+ "table1_published": [
+  0.4782,
+  1.8114
+ ],
+ "e12_published": [
+  0.47153213721571796,
+  1.837679516566176
+ ],
+ "table1_reproduced": true,
+ "e12_reproduced": true,
+ "swaps": {
+  "TableI method / TableI data+order (seed 20260905, 10k)": [
+   0.4782,
+   1.8114
+  ],
+  "E12 method / E12 data+order (seed 20260911, 20k)": [
+   0.4715,
+   1.8377
+  ],
+  "TableI seed+reps / E12 order": [
+   0.4674,
+   1.8237
+  ],
+  "E12 seed+reps / TableI order": [
+   0.4779,
+   1.8471
+  ],
+  "TableI seed+order, 20k reps": [
+   0.4725,
+   1.8221
+  ]
+ },
+ "monte_carlo_spread_tableI_method": {
+  "seeds": 30,
+  "replicates": 10000,
+  "lo_mean": 0.47570478055265847,
+  "lo_sd": 0.005171013707904272,
+  "lo_range": [
+   0.46507150933189123,
+   0.4887723042759711
+  ],
+  "hi_mean": 1.8316820264975504,
+  "hi_sd": 0.011335602939205063,
+  "hi_range": [
+   1.8067149537841518,
+   1.8505667698704413
+  ]
+ },
+ "cause": "Monte-Carlo only: identical data; the intervals differ by seed (20260905 vs 20260911), replicate count (10 000 vs 20 000) and resampling order (substituted-first vs chronological). Both are draws of the same bootstrap distribution.",
+ "decision": "print Table I [0.4782, 1.8114] (generated_counts.json via LINKS.md); E12 values supp-only",
+ "provenance": [
+  {
+   "file": "01_Measurement/generated_counts.json",
+   "sha256": "f3909e378a2234901db22b54ad6a20694e42ccad321ce694cd2437e323b79a3c",
+   "links_md": "matches LINKS.md"
+  },
+  {
+   "file": "01_Measurement/analysis/e12/A1_FALL_BY_SEGMENT.json",
+   "sha256": "84a6f7e8bd171e2599dcaa594756c77eb04298467669e3f54078ebf6ca0e3743",
+   "links_md": "not listed"
+  },
+  {
+   "file": "01_Measurement/analysis/e12/E12_COST_AXIS.json",
+   "sha256": "38f2b9196c329abf448f3464dd3767f430cb0f23a34b1dcca22dffc4c5662972",
+   "links_md": "not listed"
+  }
+ ]
+}

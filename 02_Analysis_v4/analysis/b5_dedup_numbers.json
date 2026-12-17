@@ -1,0 +1,17 @@
+{
+ "IntrusionChecker": {
+  "alerts": 5832,
+  "keys": 3857,
+  "alerts_per_key": 1.512056002074151
+ },
+ "HelmetChecker": {
+  "alerts": 696,
+  "keys": 337,
+  "alerts_per_key": 2.065281899109792
+ },
+ "FallChecker": {
+  "alerts": 91,
+  "keys": 69,
+  "alerts_per_key": 1.318840579710145
+ }
+}

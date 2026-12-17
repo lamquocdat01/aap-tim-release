@@ -1,0 +1,2791 @@
+{
+ "check": "A2' coverage simulation (dayCR-t-log)",
+ "seed": 20261201,
+ "numpy": "1.26.4",
+ "scipy": "1.16.3",
+ "calib_csv": "a2p_site1_segments.csv",
+ "calib_csv_sha256": "716b98bb0183d7866ddeede8d86426dc4c958a07fc4fc186e86ea48575edec4d",
+ "model": "c2_coverage_sim.py (imported unchanged), ZC family",
+ "estimator": "c2_dependence.day_cr (95 %) + log_ci with t(G-1) at 0.9875 (97.5 %)",
+ "layout": {
+  "segments": 175,
+  "days": 7,
+  "hours": 83.96259300000001,
+  "n_slots": 283
+ },
+ "nominal": {
+  "two_sided_95": 0.95,
+  "upper_975": 0.975,
+  "two_sided_975": 0.975,
+  "upper_9875": 0.9875
+ },
+ "channels": {
+  "fall_replay": {
+   "role": "new",
+   "channel_id": 1,
+   "reference_rate": 1.0838159798137723,
+   "alerts": 91,
+   "reference_stats": {
+    "zero_frac": 0.9028571428571428,
+    "acf1": 0.17158299796128287,
+    "acf4": 0.062224971205904964,
+    "eta2_day": 0.033524241066044444,
+    "sd_log_nonzero": 0.9041660238104918
+   },
+   "cluster_mean": 2.0,
+   "scenarios": {
+    "S0_iid": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 1.0838159798137723,
+     "thB": 1.0838159798137725,
+     "b0": -0.4998533048430229,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.9074,
+       "mc_se": 0.0020496980265395197,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.0267,
+       "miss_high": 0.0659,
+       "coverage_B": 0.9074,
+       "median_rel_width": 1.5754827469325678,
+       "median_rel_upper": 2.0586518312618276
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.9341,
+       "mc_se": 0.001754382939953532,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.0659,
+       "coverage_B": 0.9341,
+       "median_rel_width": null,
+       "median_rel_upper": 2.0586518312618276
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.94825,
+       "mc_se": 0.0015663961424237478,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.0143,
+       "miss_high": 0.03745,
+       "coverage_B": 0.94825,
+       "median_rel_width": 2.0134400866868525,
+       "median_rel_upper": 2.4284150809168805
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.96255,
+       "mc_se": 0.001342525558415928,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.03745,
+       "coverage_B": 0.96255,
+       "median_rel_width": null,
+       "median_rel_upper": 2.4284150809168805
+      }
+     },
+     "params": {
+      "s_e": 1.5,
+      "w": 0.0,
+      "family": "ZC",
+      "name": "S0_iid",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": false,
+      "b0": -0.4998533048430229,
+      "thA": 1.0838159798137723,
+      "thB": 1.0838159798137725
+     },
+     "calibration": {
+      "distance": 0.12304836186189083,
+      "sim_stats": {
+       "zero_frac": 0.9190857142857144,
+       "acf1": -0.012065159173309574,
+       "acf4": -0.005479251225379201,
+       "eta2_day": 0.03851858571384768,
+       "sd_log_nonzero": 0.8842088354718933
+      },
+      "ref_stats": {
+       "zero_frac": 0.9028571428571428,
+       "acf1": 0.17158299796128287,
+       "acf4": 0.062224971205904964,
+       "eta2_day": 0.033524241066044444,
+       "sd_log_nonzero": 0.9041660238104918
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 11.78176474571228
+    },
+    "S1_diurnal_day_white": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 1.0838159798137723,
+     "thB": 1.1061717505234803,
+     "b0": 0.3658826782308578,
+     "all_zero_corpora": 43,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.8783,
+       "mc_se": 0.002311807842360606,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.02705,
+       "miss_high": 0.09465,
+       "coverage_B": 0.87565,
+       "median_rel_width": 2.6660336191974854,
+       "median_rel_upper": 2.9566461146603045
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.90535,
+       "mc_se": 0.0020699200165706887,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.09465,
+       "coverage_B": 0.901,
+       "median_rel_width": null,
+       "median_rel_upper": 2.9566461146603045
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.93075,
+       "mc_se": 0.0017951941051039583,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.0137,
+       "miss_high": 0.05555,
+       "coverage_B": 0.9282,
+       "median_rel_width": 3.6653936350156355,
+       "median_rel_upper": 3.9035717951943445
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.94445,
+       "mc_se": 0.0016196326358159123,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.05555,
+       "coverage_B": 0.9412,
+       "median_rel_width": null,
+       "median_rel_upper": 3.9035717951943445
+      }
+     },
+     "params": {
+      "s_e": 1.0,
+      "w": 0.4,
+      "family": "ZC",
+      "name": "S1_diurnal_day_white",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": true,
+      "b0": 0.3658826782308578,
+      "thA": 1.0838159798137723,
+      "thB": 1.1061717505234803
+     },
+     "calibration": {
+      "distance": 1.3235234897600765,
+      "sim_stats": {
+       "zero_frac": 0.9134857142857146,
+       "acf1": 0.12858254321296755,
+       "acf4": 0.05867435397286095,
+       "eta2_day": 0.09666222428834795,
+       "sd_log_nonzero": 0.81350742617017
+      },
+      "ref_stats": {
+       "zero_frac": 0.9028571428571428,
+       "acf1": 0.17158299796128287,
+       "acf4": 0.062224971205904964,
+       "eta2_day": 0.033524241066044444,
+       "sd_log_nonzero": 0.9041660238104918
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 9.12494945526123
+    },
+    "S2_diurnal_day_AR1": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 1.0838159798137723,
+     "thB": 1.1080051080476727,
+     "b0": -0.11056604327617489,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.91025,
+       "mc_se": 0.0020210756727544864,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.02425,
+       "miss_high": 0.0655,
+       "coverage_B": 0.90855,
+       "median_rel_width": 1.981400503889879,
+       "median_rel_upper": 2.3927198952477884
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.9345,
+       "mc_se": 0.0017494249055046633,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.0655,
+       "coverage_B": 0.92955,
+       "median_rel_width": null,
+       "median_rel_upper": 2.3927198952477884
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.94915,
+       "mc_se": 0.0015534522441967753,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.01165,
+       "miss_high": 0.0392,
+       "coverage_B": 0.94745,
+       "median_rel_width": 2.585806139536931,
+       "median_rel_upper": 2.933547217707656
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9608,
+       "mc_se": 0.0013722856845423991,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.0392,
+       "coverage_B": 0.9577,
+       "median_rel_width": null,
+       "median_rel_upper": 2.933547217707656
+      }
+     },
+     "params": {
+      "s_e": 1.25,
+      "w": 0.0,
+      "family": "ZC",
+      "name": "S2_diurnal_day_AR1",
+      "kind": "ar1",
+      "par": 0.5,
+      "diurnal": true,
+      "b0": -0.11056604327617489,
+      "thA": 1.0838159798137723,
+      "thB": 1.1080051080476727
+     },
+     "calibration": {
+      "distance": 0.556215695184574,
+      "sim_stats": {
+       "zero_frac": 0.920057142857143,
+       "acf1": 0.15821780958497222,
+       "acf4": 0.015685474394434847,
+       "eta2_day": 0.045686427464809866,
+       "sd_log_nonzero": 0.8422713916343574
+      },
+      "ref_stats": {
+       "zero_frac": 0.9028571428571428,
+       "acf1": 0.17158299796128287,
+       "acf4": 0.062224971205904964,
+       "eta2_day": 0.033524241066044444,
+       "sd_log_nonzero": 0.9041660238104918
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 9.957854986190796
+    },
+    "S3_diurnal_day_ARFIMA_d0.2": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 1.0838159798137723,
+     "thB": 1.1080051080476727,
+     "b0": -0.11056604327617489,
+     "all_zero_corpora": 27,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.86225,
+       "mc_se": 0.0024369544261229016,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.03195,
+       "miss_high": 0.1058,
+       "coverage_B": 0.8605,
+       "median_rel_width": 2.3351110096335495,
+       "median_rel_upper": 2.667880882127303
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.8942,
+       "mc_se": 0.00217492942414231,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.1058,
+       "coverage_B": 0.89,
+       "median_rel_width": null,
+       "median_rel_upper": 2.667880882127303
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.91855,
+       "mc_se": 0.0019341134597018865,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.01725,
+       "miss_high": 0.0642,
+       "coverage_B": 0.91655,
+       "median_rel_width": 3.154835577532847,
+       "median_rel_upper": 3.4336875154152775
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9358,
+       "mc_se": 0.0017331814677061376,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.0642,
+       "coverage_B": 0.93195,
+       "median_rel_width": null,
+       "median_rel_upper": 3.4336875154152775
+      }
+     },
+     "params": {
+      "s_e": 1.25,
+      "w": 0.2,
+      "family": "ZC",
+      "name": "S3_diurnal_day_ARFIMA_d0.2",
+      "kind": "arfima",
+      "par": 0.2,
+      "diurnal": true,
+      "b0": -0.11056604327617489,
+      "thA": 1.0838159798137723,
+      "thB": 1.1080051080476727
+     },
+     "calibration": {
+      "distance": 0.9377572169588237,
+      "sim_stats": {
+       "zero_frac": 0.914285714285714,
+       "acf1": 0.13637353235064073,
+       "acf4": 0.024207215602822355,
+       "eta2_day": 0.07366902934078745,
+       "sd_log_nonzero": 0.8226316641587704
+      },
+      "ref_stats": {
+       "zero_frac": 0.9028571428571428,
+       "acf1": 0.17158299796128287,
+       "acf4": 0.062224971205904964,
+       "eta2_day": 0.033524241066044444,
+       "sd_log_nonzero": 0.9041660238104918
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 8.562325954437256
+    },
+    "S4_diurnal_day_ARFIMA_d0.4": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 1.0838159798137723,
+     "thB": 1.1061717505234803,
+     "b0": 0.3658826782308578,
+     "all_zero_corpora": 1140,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.615,
+       "mc_se": 0.0034407484650872113,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.11155,
+       "miss_high": 0.27345,
+       "coverage_B": 0.61145,
+       "median_rel_width": 1.7522216717486279,
+       "median_rel_upper": 2.019443116503513
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.72655,
+       "mc_se": 0.003151785981788738,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.27345,
+       "coverage_B": 0.7204,
+       "median_rel_width": null,
+       "median_rel_upper": 2.019443116503513
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.7102,
+       "mc_se": 0.0032079273682550855,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.08835,
+       "miss_high": 0.20145,
+       "coverage_B": 0.7045,
+       "median_rel_width": 2.408237901333926,
+       "median_rel_upper": 2.65510104415746
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.79855,
+       "mc_se": 0.0028360879526206522,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.20145,
+       "coverage_B": 0.79035,
+       "median_rel_width": null,
+       "median_rel_upper": 2.65510104415746
+      }
+     },
+     "params": {
+      "s_e": 1.0,
+      "w": 0.0,
+      "family": "ZC",
+      "name": "S4_diurnal_day_ARFIMA_d0.4",
+      "kind": "arfima",
+      "par": 0.4,
+      "diurnal": true,
+      "b0": 0.3658826782308578,
+      "thA": 1.0838159798137723,
+      "thB": 1.1061717505234803
+     },
+     "calibration": {
+      "distance": 2.2863403131647675,
+      "sim_stats": {
+       "zero_frac": 0.9051999999999993,
+       "acf1": 0.1629365411342282,
+       "acf4": 0.044780384048867694,
+       "eta2_day": 0.07949253772014657,
+       "sd_log_nonzero": 0.6967608498127913
+      },
+      "ref_stats": {
+       "zero_frac": 0.9028571428571428,
+       "acf1": 0.17158299796128287,
+       "acf4": 0.062224971205904964,
+       "eta2_day": 0.033524241066044444,
+       "sd_log_nonzero": 0.9041660238104918
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 8.344289302825928
+    }
+   },
+   "calibration_note": "calibrated here exactly as c2_coverage_sim.calibrate (ZC grid, 100 sims per point, seed [20261201, 1, 0])"
+  },
+  "fall_replay_t0525": {
+   "role": "new",
+   "channel_id": 2,
+   "reference_rate": 0.5240428913385273,
+   "alerts": 44,
+   "reference_stats": {
+    "zero_frac": 0.9085714285714286,
+    "acf1": 0.2591122675334236,
+    "acf4": 0.11578608549324236,
+    "eta2_day": 0.04928429300616406,
+    "sd_log_nonzero": 0.6588767014200392
+   },
+   "cluster_mean": 2.0,
+   "scenarios": {
+    "S0_iid": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 0.5240428913385273,
+     "thB": 0.5240428913385273,
+     "b0": 1.2913689728003193,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.927,
+       "mc_se": 0.0018394428504305315,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.03165,
+       "miss_high": 0.04135,
+       "coverage_B": 0.927,
+       "median_rel_width": 1.6104587395443921,
+       "median_rel_upper": 2.112004067616885
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.95865,
+       "mc_se": 0.0014078383696291275,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.04135,
+       "coverage_B": 0.95865,
+       "median_rel_width": null,
+       "median_rel_upper": 2.112004067616885
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.96,
+       "mc_se": 0.0013856406460551025,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.01755,
+       "miss_high": 0.02245,
+       "coverage_B": 0.96,
+       "median_rel_width": 2.051275903714368,
+       "median_rel_upper": 2.4875288343118003
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.97755,
+       "mc_se": 0.0010475208231820494,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.02245,
+       "coverage_B": 0.97755,
+       "median_rel_width": null,
+       "median_rel_upper": 2.4875288343118003
+      }
+     },
+     "params": {
+      "s_e": 0.25,
+      "w": 0.0,
+      "family": "ZC",
+      "name": "S0_iid",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": false,
+      "b0": 1.2913689728003193,
+      "thA": 0.5240428913385273,
+      "thB": 0.5240428913385273
+     },
+     "calibration": {
+      "distance": 0.28355075909190425,
+      "sim_stats": {
+       "zero_frac": 0.9329714285714286,
+       "acf1": -0.0068308949617617975,
+       "acf4": -0.008611236807638806,
+       "eta2_day": 0.04752367261045417,
+       "sd_log_nonzero": 0.6908399941097458
+      },
+      "ref_stats": {
+       "zero_frac": 0.9085714285714286,
+       "acf1": 0.2591122675334236,
+       "acf4": 0.11578608549324236,
+       "eta2_day": 0.04928429300616406,
+       "sd_log_nonzero": 0.6588767014200392
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 8.163565158843994
+    },
+    "S1_diurnal_day_white": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 0.5240428913385273,
+     "thB": 0.5206583484078956,
+     "b0": 1.009283441663119,
+     "all_zero_corpora": 313,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.88005,
+       "mc_se": 0.0022974115597776557,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.03125,
+       "miss_high": 0.0887,
+       "coverage_B": 0.88035,
+       "median_rel_width": 3.3707033946913914,
+       "median_rel_upper": 3.6465860944744737
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.9113,
+       "mc_se": 0.0020103769547027742,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.0887,
+       "coverage_B": 0.9122,
+       "median_rel_width": null,
+       "median_rel_upper": 3.6465860944744737
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.92655,
+       "mc_se": 0.0018446557605688928,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.01745,
+       "miss_high": 0.056,
+       "coverage_B": 0.9269,
+       "median_rel_width": 4.768037481155632,
+       "median_rel_upper": 5.003022350254652
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.944,
+       "mc_se": 0.0016257921146321267,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.056,
+       "coverage_B": 0.94465,
+       "median_rel_width": null,
+       "median_rel_upper": 5.003022350254652
+      }
+     },
+     "params": {
+      "s_e": 0.25,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S1_diurnal_day_white",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": true,
+      "b0": 1.009283441663119,
+      "thA": 0.5240428913385273,
+      "thB": 0.5206583484078956
+     },
+     "calibration": {
+      "distance": 3.333455402499441,
+      "sim_stats": {
+       "zero_frac": 0.9400571428571421,
+       "acf1": 0.14104927143052726,
+       "acf4": 0.08007636439824163,
+       "eta2_day": 0.11236252413400742,
+       "sd_log_nonzero": 0.6440646895332479
+      },
+      "ref_stats": {
+       "zero_frac": 0.9085714285714286,
+       "acf1": 0.2591122675334236,
+       "acf4": 0.11578608549324236,
+       "eta2_day": 0.04928429300616406,
+       "sd_log_nonzero": 0.6588767014200392
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 7.421494483947754
+    },
+    "S2_diurnal_day_AR1": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 0.5240428913385273,
+     "thB": 0.5260930599483286,
+     "b0": -0.26011796919109864,
+     "all_zero_corpora": 583,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.84145,
+       "mc_se": 0.0025827494797211747,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.0332,
+       "miss_high": 0.12535,
+       "coverage_B": 0.8412,
+       "median_rel_width": 3.1882389909707842,
+       "median_rel_upper": 3.4466608895403428
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.87465,
+       "mc_se": 0.002341339120033661,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.12535,
+       "coverage_B": 0.8742,
+       "median_rel_width": null,
+       "median_rel_upper": 3.4466608895403428
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.8943,
+       "mc_se": 0.002174022883964196,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.01825,
+       "miss_high": 0.08745,
+       "coverage_B": 0.8944,
+       "median_rel_width": 4.5136936401411365,
+       "median_rel_upper": 4.76648869449491
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.91255,
+       "mc_se": 0.001997529693146012,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.08745,
+       "coverage_B": 0.9125,
+       "median_rel_width": null,
+       "median_rel_upper": 4.76648869449491
+      }
+     },
+     "params": {
+      "s_e": 1.0,
+      "w": 0.0,
+      "family": "ZC",
+      "name": "S2_diurnal_day_AR1",
+      "kind": "ar1",
+      "par": 0.9,
+      "diurnal": true,
+      "b0": -0.26011796919109864,
+      "thA": 0.5240428913385273,
+      "thB": 0.5260930599483286
+     },
+     "calibration": {
+      "distance": 0.714316803327633,
+      "sim_stats": {
+       "zero_frac": 0.9330285714285712,
+       "acf1": 0.26690191484139325,
+       "acf4": 0.10123712063889054,
+       "eta2_day": 0.10233077995324327,
+       "sd_log_nonzero": 0.6485590661338169
+      },
+      "ref_stats": {
+       "zero_frac": 0.9085714285714286,
+       "acf1": 0.2591122675334236,
+       "acf4": 0.11578608549324236,
+       "eta2_day": 0.04928429300616406,
+       "sd_log_nonzero": 0.6588767014200392
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 11.812617301940918
+    },
+    "S3_diurnal_day_ARFIMA_d0.2": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 0.5240428913385273,
+     "thB": 0.5246403602090433,
+     "b0": 0.18903561383601053,
+     "all_zero_corpora": 509,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.8486,
+       "mc_se": 0.0025345417731811007,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.025,
+       "miss_high": 0.1264,
+       "coverage_B": 0.84855,
+       "median_rel_width": 3.3241102359853913,
+       "median_rel_upper": 3.5708676986319334
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.8736,
+       "mc_se": 0.0023497131739852843,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.1264,
+       "coverage_B": 0.8735,
+       "median_rel_width": null,
+       "median_rel_upper": 3.5708676986319334
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9027,
+       "mc_se": 0.0020956229384123475,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.01435,
+       "miss_high": 0.08295,
+       "coverage_B": 0.90275,
+       "median_rel_width": 4.767272018494247,
+       "median_rel_upper": 4.9631469088651965
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.91705,
+       "mc_se": 0.0019502473881536156,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.08295,
+       "coverage_B": 0.917,
+       "median_rel_width": null,
+       "median_rel_upper": 4.9631469088651965
+      }
+     },
+     "params": {
+      "s_e": 0.75,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S3_diurnal_day_ARFIMA_d0.2",
+      "kind": "arfima",
+      "par": 0.2,
+      "diurnal": true,
+      "b0": 0.18903561383601053,
+      "thA": 0.5240428913385273,
+      "thB": 0.5246403602090433
+     },
+     "calibration": {
+      "distance": 2.657639615288121,
+      "sim_stats": {
+       "zero_frac": 0.9341714285714283,
+       "acf1": 0.19256040531770946,
+       "acf4": 0.0962671181415241,
+       "eta2_day": 0.15178686052625706,
+       "sd_log_nonzero": 0.6358049372816559
+      },
+      "ref_stats": {
+       "zero_frac": 0.9085714285714286,
+       "acf1": 0.2591122675334236,
+       "acf4": 0.11578608549324236,
+       "eta2_day": 0.04928429300616406,
+       "sd_log_nonzero": 0.6588767014200392
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 7.13610053062439
+    },
+    "S4_diurnal_day_ARFIMA_d0.4": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 0.5240428913385273,
+     "thB": 0.5206583484078956,
+     "b0": 1.009283441663119,
+     "all_zero_corpora": 1501,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.7624,
+       "mc_se": 0.00300953684144255,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.0674,
+       "miss_high": 0.1702,
+       "coverage_B": 0.7624,
+       "median_rel_width": 3.1376842064289683,
+       "median_rel_upper": 3.4262960936163394
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.8298,
+       "mc_se": 0.002657366741720081,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.1702,
+       "coverage_B": 0.8307,
+       "median_rel_width": null,
+       "median_rel_upper": 3.4262960936163394
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.82265,
+       "mc_se": 0.002700897790550394,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.0479,
+       "miss_high": 0.12945,
+       "coverage_B": 0.82305,
+       "median_rel_width": 4.463741716435806,
+       "median_rel_upper": 4.743158361046545
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.87055,
+       "mc_se": 0.0023737385860705044,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.12945,
+       "coverage_B": 0.8714,
+       "median_rel_width": null,
+       "median_rel_upper": 4.743158361046545
+      }
+     },
+     "params": {
+      "s_e": 0.25,
+      "w": 0.4,
+      "family": "ZC",
+      "name": "S4_diurnal_day_ARFIMA_d0.4",
+      "kind": "arfima",
+      "par": 0.4,
+      "diurnal": true,
+      "b0": 1.009283441663119,
+      "thA": 0.5240428913385273,
+      "thB": 0.5206583484078956
+     },
+     "calibration": {
+      "distance": 1.3641451546940095,
+      "sim_stats": {
+       "zero_frac": 0.9268571428571432,
+       "acf1": 0.20246032722506452,
+       "acf4": 0.09827230876629925,
+       "eta2_day": 0.1075181037187069,
+       "sd_log_nonzero": 0.5973258227635728
+      },
+      "ref_stats": {
+       "zero_frac": 0.9085714285714286,
+       "acf1": 0.2591122675334236,
+       "acf4": 0.11578608549324236,
+       "eta2_day": 0.04928429300616406,
+       "sd_log_nonzero": 0.6588767014200392
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 8.051789999008179
+    }
+   },
+   "calibration_note": "calibrated here exactly as c2_coverage_sim.calibrate (ZC grid, 100 sims per point, seed [20261201, 2, 0])"
+  },
+  "intrusion_live": {
+   "role": "new",
+   "channel_id": 3,
+   "reference_rate": 134.07160972267732,
+   "alerts": 11257,
+   "reference_stats": {
+    "zero_frac": 0.5885714285714285,
+    "acf1": 0.7985889585100256,
+    "acf4": 0.3610328902758083,
+    "eta2_day": 0.17287041934967065,
+    "sd_log_nonzero": 1.4207755314711192
+   },
+   "cluster_mean": 4.0,
+   "scenarios": {
+    "S0_iid": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 134.07160972267732,
+     "thB": 134.07160972267732,
+     "b0": 3.8797963408313056,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.8948,
+       "mc_se": 0.0021694810439365445,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.01745,
+       "miss_high": 0.08775,
+       "coverage_B": 0.8948,
+       "median_rel_width": 0.8165669945181034,
+       "median_rel_upper": 1.4659554947179676
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.91225,
+       "mc_se": 0.0020006241213681294,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.08775,
+       "coverage_B": 0.91225,
+       "median_rel_width": null,
+       "median_rel_upper": 1.4659554947179676
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.93275,
+       "mc_se": 0.0017709804840821937,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.00925,
+       "miss_high": 0.058,
+       "coverage_B": 0.93275,
+       "median_rel_width": 1.0044716496403883,
+       "median_rel_upper": 1.6032803941052163
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.942,
+       "mc_se": 0.001652815779208319,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.058,
+       "coverage_B": 0.942,
+       "median_rel_width": null,
+       "median_rel_upper": 1.6032803941052163
+      }
+     },
+     "params": {
+      "s_e": 1.5,
+      "w": 0.0,
+      "family": "ZC",
+      "name": "S0_iid",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": false,
+      "b0": 3.8797963408313056,
+      "thA": 134.07160972267732,
+      "thB": 134.07160972267732
+     },
+     "calibration": {
+      "distance": 10.812106829254677,
+      "sim_stats": {
+       "zero_frac": 0.5941142857142856,
+       "acf1": -0.007475410433261407,
+       "acf4": -0.011068189842018707,
+       "eta2_day": 0.034900547739626385,
+       "sd_log_nonzero": 0.9278293941797564
+      },
+      "ref_stats": {
+       "zero_frac": 0.5885714285714285,
+       "acf1": 0.7985889585100256,
+       "acf4": 0.3610328902758083,
+       "eta2_day": 0.17287041934967065,
+       "sd_log_nonzero": 1.4207755314711192
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 8.255079984664917
+    },
+    "S1_diurnal_day_white": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 134.07160972267732,
+     "thB": 142.18088976634957,
+     "b0": 4.67609186332507,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.9405,
+       "mc_se": 0.0016727185955802606,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.02735,
+       "miss_high": 0.03215,
+       "coverage_B": 0.93915,
+       "median_rel_width": 1.671456106013855,
+       "median_rel_upper": 2.2094088795782723
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.96785,
+       "mc_se": 0.001247324687080313,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.03215,
+       "coverage_B": 0.9565,
+       "median_rel_width": null,
+       "median_rel_upper": 2.2094088795782723
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9712,
+       "mc_se": 0.001182593759496473,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.01305,
+       "miss_high": 0.01575,
+       "coverage_B": 0.9706,
+       "median_rel_width": 2.121422472123685,
+       "median_rel_upper": 2.5957550206647086
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.98425,
+       "mc_se": 0.000880395862666336,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.01575,
+       "coverage_B": 0.9785,
+       "median_rel_width": null,
+       "median_rel_upper": 2.5957550206647086
+      }
+     },
+     "params": {
+      "s_e": 0.25,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S1_diurnal_day_white",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": true,
+      "b0": 4.67609186332507,
+      "thA": 134.07160972267732,
+      "thB": 142.18088976634957
+     },
+     "calibration": {
+      "distance": 19.260557076639547,
+      "sim_stats": {
+       "zero_frac": 0.5800571428571432,
+       "acf1": 0.5594308330477817,
+       "acf4": 0.3640490564982388,
+       "eta2_day": 0.2561802820134949,
+       "sd_log_nonzero": 0.9655750401228425
+      },
+      "ref_stats": {
+       "zero_frac": 0.5885714285714285,
+       "acf1": 0.7985889585100256,
+       "acf4": 0.3610328902758083,
+       "eta2_day": 0.17287041934967065,
+       "sd_log_nonzero": 1.4207755314711192
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 8.71049976348877
+    },
+    "S2_diurnal_day_AR1": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 134.07160972267732,
+     "thB": 143.11627032398053,
+     "b0": 3.1832351152821037,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.8076,
+       "mc_se": 0.002787312684289296,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.0248,
+       "miss_high": 0.1676,
+       "coverage_B": 0.79415,
+       "median_rel_width": 2.080308932532725,
+       "median_rel_upper": 2.376566423458006
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.8324,
+       "mc_se": 0.0026411194596231346,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.1676,
+       "coverage_B": 0.8139,
+       "median_rel_width": null,
+       "median_rel_upper": 2.376566423458006
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.87115,
+       "mc_se": 0.0023690470394232364,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.01265,
+       "miss_high": 0.1162,
+       "coverage_B": 0.85815,
+       "median_rel_width": 2.791893789784017,
+       "median_rel_upper": 3.0399509852407656
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.8838,
+       "mc_se": 0.0022660269195223606,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.1162,
+       "coverage_B": 0.8674,
+       "median_rel_width": null,
+       "median_rel_upper": 3.0399509852407656
+      }
+     },
+     "params": {
+      "s_e": 1.5,
+      "w": 0.2,
+      "family": "ZC",
+      "name": "S2_diurnal_day_AR1",
+      "kind": "ar1",
+      "par": 0.9,
+      "diurnal": true,
+      "b0": 3.1832351152821037,
+      "thA": 134.07160972267732,
+      "thB": 143.11627032398053
+     },
+     "calibration": {
+      "distance": 2.539448561644975,
+      "sim_stats": {
+       "zero_frac": 0.5981142857142856,
+       "acf1": 0.7186572039611302,
+       "acf4": 0.3337569319788228,
+       "eta2_day": 0.22757184500493952,
+       "sd_log_nonzero": 1.2735926377085307
+      },
+      "ref_stats": {
+       "zero_frac": 0.5885714285714285,
+       "acf1": 0.7985889585100256,
+       "acf4": 0.3610328902758083,
+       "eta2_day": 0.17287041934967065,
+       "sd_log_nonzero": 1.4207755314711192
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 11.099363088607788
+    },
+    "S3_diurnal_day_ARFIMA_d0.2": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 134.07160972267732,
+     "thB": 142.6971026625939,
+     "b0": 4.202869017473518,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.89895,
+       "mc_se": 0.002131183913931409,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.02865,
+       "miss_high": 0.0724,
+       "coverage_B": 0.89115,
+       "median_rel_width": 1.949534476421687,
+       "median_rel_upper": 2.3798392831147375
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.9276,
+       "mc_se": 0.0018324606407778589,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.0724,
+       "coverage_B": 0.912,
+       "median_rel_width": null,
+       "median_rel_upper": 2.3798392831147375
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9406,
+       "mc_se": 0.0016714012085672309,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.0151,
+       "miss_high": 0.0443,
+       "coverage_B": 0.9357,
+       "median_rel_width": 2.546694399934428,
+       "median_rel_upper": 2.908343220230767
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9557,
+       "mc_se": 0.0014549486245225296,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.0443,
+       "coverage_B": 0.94605,
+       "median_rel_width": null,
+       "median_rel_upper": 2.908343220230767
+      }
+     },
+     "params": {
+      "s_e": 0.75,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S3_diurnal_day_ARFIMA_d0.2",
+      "kind": "arfima",
+      "par": 0.2,
+      "diurnal": true,
+      "b0": 4.202869017473518,
+      "thA": 134.07160972267732,
+      "thB": 142.6971026625939
+     },
+     "calibration": {
+      "distance": 16.65982408536937,
+      "sim_stats": {
+       "zero_frac": 0.5892571428571428,
+       "acf1": 0.5736590173572005,
+       "acf4": 0.33933699444853926,
+       "eta2_day": 0.2831012877054213,
+       "sd_log_nonzero": 1.0293713942979585
+      },
+      "ref_stats": {
+       "zero_frac": 0.5885714285714285,
+       "acf1": 0.7985889585100256,
+       "acf4": 0.3610328902758083,
+       "eta2_day": 0.17287041934967065,
+       "sd_log_nonzero": 1.4207755314711192
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 8.257395505905151
+    },
+    "S4_diurnal_day_ARFIMA_d0.4": {
+     "reps": 20000,
+     "chunks": 20,
+     "thA": 134.07160972267732,
+     "thB": 142.88112337555427,
+     "b0": 3.907575976230447,
+     "all_zero_corpora": 1,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.7994,
+       "mc_se": 0.0028316041389996587,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9469794926420966,
+        0.9530205073579033
+       ],
+       "miss_low": 0.0479,
+       "miss_high": 0.1527,
+       "coverage_B": 0.79145,
+       "median_rel_width": 2.048543778020868,
+       "median_rel_upper": 2.39233117684117
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.8473,
+       "mc_se": 0.002543449527708383,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": null,
+       "miss_high": 0.1527,
+       "coverage_B": 0.8301,
+       "median_rel_width": null,
+       "median_rel_upper": 2.39233117684117
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.8681,
+       "mc_se": 0.0023927221944889466,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9728362583477409,
+        0.977163741652259
+       ],
+       "miss_low": 0.02785,
+       "miss_high": 0.10405,
+       "coverage_B": 0.8619,
+       "median_rel_width": 2.7241076550433756,
+       "median_rel_upper": 3.0272986709021215
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.89595,
+       "mc_se": 0.0021589765804658463,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9859602271706849,
+        0.9890397728293152
+       ],
+       "miss_low": null,
+       "miss_high": 0.10405,
+       "coverage_B": 0.8837,
+       "median_rel_width": null,
+       "median_rel_upper": 3.0272986709021215
+      }
+     },
+     "params": {
+      "s_e": 1.0,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S4_diurnal_day_ARFIMA_d0.4",
+      "kind": "arfima",
+      "par": 0.4,
+      "diurnal": true,
+      "b0": 3.907575976230447,
+      "thA": 134.07160972267732,
+      "thB": 142.88112337555427
+     },
+     "calibration": {
+      "distance": 12.580455553227253,
+      "sim_stats": {
+       "zero_frac": 0.5841142857142858,
+       "acf1": 0.6480571532239509,
+       "acf4": 0.39417949291212134,
+       "eta2_day": 0.3086219004398744,
+       "sd_log_nonzero": 1.0520502002185197
+      },
+      "ref_stats": {
+       "zero_frac": 0.5885714285714285,
+       "acf1": 0.7985889585100256,
+       "acf4": 0.3610328902758083,
+       "eta2_day": 0.17287041934967065,
+       "sd_log_nonzero": 1.4207755314711192
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 8.190301179885864
+    }
+   },
+   "calibration_note": "calibrated here exactly as c2_coverage_sim.calibrate (ZC grid, 100 sims per point, seed [20261201, 3, 0])"
+  },
+  "intrusion_replay": {
+   "role": "validation",
+   "channel_id": 4,
+   "reference_rate": 69.45950323377934,
+   "alerts": 5832,
+   "reference_stats": {
+    "zero_frac": 0.6057142857142858,
+    "acf1": 0.7537697990346931,
+    "acf4": 0.34327540175860494,
+    "eta2_day": 0.19437296658415482,
+    "sd_log_nonzero": 1.1512770740257245
+   },
+   "cluster_mean": 4.0,
+   "scenarios": {
+    "S0_iid": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 69.45950323377934,
+     "thB": 69.45950323377934,
+     "b0": 3.231161007487618,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.8977,
+       "mc_se": 0.00303042422772786,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.0185,
+       "miss_high": 0.0838,
+       "coverage_B": 0.8977,
+       "median_rel_width": 0.8348351149429512,
+       "median_rel_upper": 1.4785068967489172
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.9162,
+       "mc_se": 0.002770876395655353,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.0838,
+       "coverage_B": 0.9162,
+       "median_rel_width": null,
+       "median_rel_upper": 1.4785068967489172
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9366,
+       "mc_se": 0.002436810210090232,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.0095,
+       "miss_high": 0.0539,
+       "coverage_B": 0.9366,
+       "median_rel_width": 1.0283087791126813,
+       "median_rel_upper": 1.6197445449987626
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9461,
+       "mc_se": 0.0022582026038422674,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.0539,
+       "coverage_B": 0.9461,
+       "median_rel_width": null,
+       "median_rel_upper": 1.6197445449987626
+      }
+     },
+     "params": {
+      "s_e": 1.5,
+      "w": 0.0,
+      "family": "ZC",
+      "name": "S0_iid",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": false,
+      "b0": 3.231161007487618,
+      "thA": 69.45950323377934,
+      "thB": 69.45950323377934
+     },
+     "calibration": {
+      "distance": 1.419958799942194,
+      "sim_stats": {
+       "zero_frac": 0.6112571428571428,
+       "acf1": -0.0019847191040984016,
+       "acf4": -0.0017965386582000605,
+       "eta2_day": 0.02843033613144436,
+       "sd_log_nonzero": 0.9733092016134707
+      },
+      "ref_stats": {
+       "zero_frac": 0.6057142857142858,
+       "acf1": 0.7537697990346931,
+       "acf4": 0.34327540175860494,
+       "eta2_day": 0.19437296658415482,
+       "sd_log_nonzero": 1.1512770740257245
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 4.057256698608398
+    },
+    "S1_diurnal_day_white": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 69.45950323377934,
+     "thB": 73.31539621497843,
+     "b0": 3.878630047783839,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.9236,
+       "mc_se": 0.002656370456092298,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.0286,
+       "miss_high": 0.0478,
+       "coverage_B": 0.9202,
+       "median_rel_width": 1.793065703545195,
+       "median_rel_upper": 2.2809692190224036
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.9522,
+       "mc_se": 0.0021334282270561613,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.0478,
+       "coverage_B": 0.9402,
+       "median_rel_width": null,
+       "median_rel_upper": 2.2809692190224036
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9632,
+       "mc_se": 0.0018827044377703061,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.0141,
+       "miss_high": 0.0227,
+       "coverage_B": 0.9607,
+       "median_rel_width": 2.2979823801892714,
+       "median_rel_upper": 2.7260019340656774
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9773,
+       "mc_se": 0.0014894532553927314,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.0227,
+       "coverage_B": 0.9695,
+       "median_rel_width": null,
+       "median_rel_upper": 2.7260019340656774
+      }
+     },
+     "params": {
+      "s_e": 0.5,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S1_diurnal_day_white",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": true,
+      "b0": 3.878630047783839,
+      "thA": 69.45950323377934,
+      "thB": 73.31539621497843
+     },
+     "calibration": {
+      "distance": 12.79375613123941,
+      "sim_stats": {
+       "zero_frac": 0.5981142857142855,
+       "acf1": 0.5119183358716001,
+       "acf4": 0.3464255608078548,
+       "eta2_day": 0.26329120145855944,
+       "sd_log_nonzero": 0.8963600199633786
+      },
+      "ref_stats": {
+       "zero_frac": 0.6057142857142858,
+       "acf1": 0.7537697990346931,
+       "acf4": 0.34327540175860494,
+       "eta2_day": 0.19437296658415482,
+       "sd_log_nonzero": 1.1512770740257245
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 3.5724942684173584
+    },
+    "S2_diurnal_day_AR1": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 69.45950323377934,
+     "thB": 73.6060204153543,
+     "b0": 2.988534912654597,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.8706,
+       "mc_se": 0.0033564213084772295,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.0219,
+       "miss_high": 0.1075,
+       "coverage_B": 0.8557,
+       "median_rel_width": 1.9204794374289322,
+       "median_rel_upper": 2.2858471069127235
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.8925,
+       "mc_se": 0.0030974788134868663,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.1075,
+       "coverage_B": 0.8734,
+       "median_rel_width": null,
+       "median_rel_upper": 2.2858471069127235
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9181,
+       "mc_se": 0.00274212308257671,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.0112,
+       "miss_high": 0.0707,
+       "coverage_B": 0.9088,
+       "median_rel_width": 2.5209077285408727,
+       "median_rel_upper": 2.8183621830528063
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9293,
+       "mc_se": 0.002563230578781394,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.0707,
+       "coverage_B": 0.9178,
+       "median_rel_width": null,
+       "median_rel_upper": 2.8183621830528063
+      }
+     },
+     "params": {
+      "s_e": 1.25,
+      "w": 0.0,
+      "family": "ZC",
+      "name": "S2_diurnal_day_AR1",
+      "kind": "ar1",
+      "par": 0.9,
+      "diurnal": true,
+      "b0": 2.988534912654597,
+      "thA": 69.45950323377934,
+      "thB": 73.6060204153543
+     },
+     "calibration": {
+      "distance": 0.45225361005525877,
+      "sim_stats": {
+       "zero_frac": 0.5995428571428573,
+       "acf1": 0.7169247344291786,
+       "acf4": 0.3360926959528319,
+       "eta2_day": 0.21369348220705067,
+       "sd_log_nonzero": 1.091012168539038
+      },
+      "ref_stats": {
+       "zero_frac": 0.6057142857142858,
+       "acf1": 0.7537697990346931,
+       "acf4": 0.34327540175860494,
+       "eta2_day": 0.19437296658415482,
+       "sd_log_nonzero": 1.1512770740257245
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 3.893669605255127
+    },
+    "S3_diurnal_day_ARFIMA_d0.2": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 69.45950323377934,
+     "thB": 73.16615998834753,
+     "b0": 4.097046222141052,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.9361,
+       "mc_se": 0.002445747125113305,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.0349,
+       "miss_high": 0.029,
+       "coverage_B": 0.938,
+       "median_rel_width": 1.7048946066207953,
+       "median_rel_upper": 2.2543470564262567
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.971,
+       "mc_se": 0.0016780643611018031,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.029,
+       "coverage_B": 0.9619,
+       "median_rel_width": null,
+       "median_rel_upper": 2.2543470564262567
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9669,
+       "mc_se": 0.0017889770820220146,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.0178,
+       "miss_high": 0.0153,
+       "coverage_B": 0.9706,
+       "median_rel_width": 2.1642701990024777,
+       "median_rel_upper": 2.6542899486066442
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9847,
+       "mc_se": 0.0012274326865453755,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.0153,
+       "coverage_B": 0.9816,
+       "median_rel_width": null,
+       "median_rel_upper": 2.6542899486066442
+      }
+     },
+     "params": {
+      "s_e": 0.25,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S3_diurnal_day_ARFIMA_d0.2",
+      "kind": "arfima",
+      "par": 0.2,
+      "diurnal": true,
+      "b0": 4.097046222141052,
+      "thA": 69.45950323377934,
+      "thB": 73.16615998834753
+     },
+     "calibration": {
+      "distance": 10.714105059431724,
+      "sim_stats": {
+       "zero_frac": 0.6256,
+       "acf1": 0.5841420706001127,
+       "acf4": 0.37342410300226797,
+       "eta2_day": 0.26724827742148305,
+       "sd_log_nonzero": 0.8112250542000525
+      },
+      "ref_stats": {
+       "zero_frac": 0.6057142857142858,
+       "acf1": 0.7537697990346931,
+       "acf4": 0.34327540175860494,
+       "eta2_day": 0.19437296658415482,
+       "sd_log_nonzero": 1.1512770740257245
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 2.966021776199341
+    },
+    "S4_diurnal_day_ARFIMA_d0.4": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 69.45950323377934,
+     "thB": 73.53466349399285,
+     "b0": 3.3276392814088105,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.8077,
+       "mc_se": 0.003941074853387082,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.047,
+       "miss_high": 0.1453,
+       "coverage_B": 0.8019,
+       "median_rel_width": 2.0770181937730854,
+       "median_rel_upper": 2.434609875085609
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.8547,
+       "mc_se": 0.003524030504975801,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.1453,
+       "coverage_B": 0.8408,
+       "median_rel_width": null,
+       "median_rel_upper": 2.434609875085609
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.8728,
+       "mc_se": 0.003331968787368813,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.0281,
+       "miss_high": 0.0991,
+       "coverage_B": 0.8652,
+       "median_rel_width": 2.75727276134874,
+       "median_rel_upper": 3.0743503222331734
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9009,
+       "mc_se": 0.0029879623491603766,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.0991,
+       "coverage_B": 0.8889,
+       "median_rel_width": null,
+       "median_rel_upper": 3.0743503222331734
+      }
+     },
+     "params": {
+      "s_e": 1.0,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S4_diurnal_day_ARFIMA_d0.4",
+      "kind": "arfima",
+      "par": 0.4,
+      "diurnal": true,
+      "b0": 3.3276392814088105,
+      "thA": 69.45950323377934,
+      "thB": 73.53466349399285
+     },
+     "calibration": {
+      "distance": 7.4413694738944365,
+      "sim_stats": {
+       "zero_frac": 0.6085714285714288,
+       "acf1": 0.6271600010768454,
+       "acf4": 0.39583556563021377,
+       "eta2_day": 0.330246133544228,
+       "sd_log_nonzero": 0.9515718555663972
+      },
+      "ref_stats": {
+       "zero_frac": 0.6057142857142858,
+       "acf1": 0.7537697990346931,
+       "acf4": 0.34327540175860494,
+       "eta2_day": 0.19437296658415482,
+       "sd_log_nonzero": 1.1512770740257245
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 3.5560245513916016
+    }
+   },
+   "calibration_note": "parameters as calibrated by C2 (c2_coverage_sim.json, ZC), not recalibrated"
+  },
+  "helmet_replay": {
+   "role": "validation",
+   "channel_id": 5,
+   "reference_rate": 8.289405735718523,
+   "alerts": 696,
+   "reference_stats": {
+    "zero_frac": 0.6742857142857143,
+    "acf1": 0.5806311920020646,
+    "acf4": 0.1841897112545005,
+    "eta2_day": 0.15341308667914968,
+    "sd_log_nonzero": 0.9370279160002718
+   },
+   "cluster_mean": 2.0,
+   "scenarios": {
+    "S0_iid": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 8.289405735718523,
+     "thB": 8.289405735718525,
+     "b0": 1.5724563648039638,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.9104,
+       "mc_se": 0.0028560784302956387,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.0266,
+       "miss_high": 0.063,
+       "coverage_B": 0.9104,
+       "median_rel_width": 0.8004290439939736,
+       "median_rel_upper": 1.4683532591391963
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.937,
+       "mc_se": 0.0024296296014001796,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.063,
+       "coverage_B": 0.937,
+       "median_rel_width": null,
+       "median_rel_upper": 1.4683532591391963
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9478,
+       "mc_se": 0.0022243012385915724,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.0126,
+       "miss_high": 0.0396,
+       "coverage_B": 0.9478,
+       "median_rel_width": 0.9829049503845091,
+       "median_rel_upper": 1.5974410455609802
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9604,
+       "mc_se": 0.0019501753767289744,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.0396,
+       "coverage_B": 0.9604,
+       "median_rel_width": null,
+       "median_rel_upper": 1.5974410455609802
+      }
+     },
+     "params": {
+      "s_e": 1.25,
+      "w": 0.0,
+      "family": "ZC",
+      "name": "S0_iid",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": false,
+      "b0": 1.5724563648039638,
+      "thA": 8.289405735718523,
+      "thB": 8.289405735718525
+     },
+     "calibration": {
+      "distance": 0.14961516917831044,
+      "sim_stats": {
+       "zero_frac": 0.6934285714285713,
+       "acf1": 0.0014615879293769212,
+       "acf4": 0.003597581873206405,
+       "eta2_day": 0.035367285319615444,
+       "sd_log_nonzero": 0.9452923270612911
+      },
+      "ref_stats": {
+       "zero_frac": 0.6742857142857143,
+       "acf1": 0.5806311920020646,
+       "acf4": 0.1841897112545005,
+       "eta2_day": 0.15341308667914968,
+       "sd_log_nonzero": 0.9370279160002718
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 2.9985923767089844
+    },
+    "S1_diurnal_day_white": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 8.289405735718523,
+     "thB": 8.382574194455112,
+     "b0": 2.6636614903399756,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.9382,
+       "mc_se": 0.0024079194338681676,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.0341,
+       "miss_high": 0.0277,
+       "coverage_B": 0.9398,
+       "median_rel_width": 1.6790645026164515,
+       "median_rel_upper": 2.1928462426643858
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.9723,
+       "mc_se": 0.0016411188256796017,
+       "within_mc_of_nominal": true,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.0277,
+       "coverage_B": 0.9716,
+       "median_rel_width": null,
+       "median_rel_upper": 2.1928462426643858
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9701,
+       "mc_se": 0.0017031144999676338,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.0169,
+       "miss_high": 0.013,
+       "coverage_B": 0.9705,
+       "median_rel_width": 2.139700219401297,
+       "median_rel_upper": 2.5927889057686264
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.987,
+       "mc_se": 0.0011327400407860583,
+       "within_mc_of_nominal": true,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.013,
+       "coverage_B": 0.9864,
+       "median_rel_width": null,
+       "median_rel_upper": 2.5927889057686264
+      }
+     },
+     "params": {
+      "s_e": 0.25,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S1_diurnal_day_white",
+      "kind": "white",
+      "par": 0.0,
+      "diurnal": true,
+      "b0": 2.6636614903399756,
+      "thA": 8.289405735718523,
+      "thB": 8.382574194455112
+     },
+     "calibration": {
+      "distance": 5.479242283916582,
+      "sim_stats": {
+       "zero_frac": 0.680342857142857,
+       "acf1": 0.45426981473294276,
+       "acf4": 0.27782690357228074,
+       "eta2_day": 0.1908719427758788,
+       "sd_log_nonzero": 0.7317056384814968
+      },
+      "ref_stats": {
+       "zero_frac": 0.6742857142857143,
+       "acf1": 0.5806311920020646,
+       "acf4": 0.1841897112545005,
+       "eta2_day": 0.15341308667914968,
+       "sd_log_nonzero": 0.9370279160002718
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 3.402651786804199
+    },
+    "S2_diurnal_day_AR1": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 8.289405735718523,
+     "thB": 8.394263518151988,
+     "b0": 1.842655541165177,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.9039,
+       "mc_se": 0.0029472833253693133,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.0254,
+       "miss_high": 0.0707,
+       "coverage_B": 0.9017,
+       "median_rel_width": 1.7988417058841852,
+       "median_rel_upper": 2.2407479869619014
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.9293,
+       "mc_se": 0.002563230578781394,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.0707,
+       "coverage_B": 0.9259,
+       "median_rel_width": null,
+       "median_rel_upper": 2.2407479869619014
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.946,
+       "mc_se": 0.0022601769842204847,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.012,
+       "miss_high": 0.042,
+       "coverage_B": 0.9449,
+       "median_rel_width": 2.3339629104672097,
+       "median_rel_upper": 2.704370799535984
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.958,
+       "mc_se": 0.0020058913230780982,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.042,
+       "coverage_B": 0.9559,
+       "median_rel_width": null,
+       "median_rel_upper": 2.704370799535984
+      }
+     },
+     "params": {
+      "s_e": 1.0,
+      "w": 0.2,
+      "family": "ZC",
+      "name": "S2_diurnal_day_AR1",
+      "kind": "ar1",
+      "par": 0.8,
+      "diurnal": true,
+      "b0": 1.842655541165177,
+      "thA": 8.289405735718523,
+      "thB": 8.394263518151988
+     },
+     "calibration": {
+      "distance": 0.3507458431752438,
+      "sim_stats": {
+       "zero_frac": 0.6941142857142855,
+       "acf1": 0.5604133492019844,
+       "acf4": 0.2153851948848076,
+       "eta2_day": 0.16599615007577348,
+       "sd_log_nonzero": 0.9239920737155338
+      },
+      "ref_stats": {
+       "zero_frac": 0.6742857142857143,
+       "acf1": 0.5806311920020646,
+       "acf4": 0.1841897112545005,
+       "eta2_day": 0.15341308667914968,
+       "sd_log_nonzero": 0.9370279160002718
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 3.252110481262207
+    },
+    "S3_diurnal_day_ARFIMA_d0.2": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 8.289405735718523,
+     "thB": 8.396203219506937,
+     "b0": 2.158084760024431,
+     "all_zero_corpora": 0,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.903,
+       "mc_se": 0.002959577672574247,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.028,
+       "miss_high": 0.069,
+       "coverage_B": 0.9029,
+       "median_rel_width": 2.010826251414178,
+       "median_rel_upper": 2.411584490181946
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.931,
+       "mc_se": 0.0025345413786324335,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.069,
+       "coverage_B": 0.9284,
+       "median_rel_width": null,
+       "median_rel_upper": 2.411584490181946
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.9466,
+       "mc_se": 0.0022482980229498045,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.0137,
+       "miss_high": 0.0397,
+       "coverage_B": 0.9455,
+       "median_rel_width": 2.616614464069797,
+       "median_rel_upper": 2.978963890818541
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.9603,
+       "mc_se": 0.001952534506737332,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.0397,
+       "coverage_B": 0.9587,
+       "median_rel_width": null,
+       "median_rel_upper": 2.978963890818541
+      }
+     },
+     "params": {
+      "s_e": 0.75,
+      "w": 0.6,
+      "family": "ZC",
+      "name": "S3_diurnal_day_ARFIMA_d0.2",
+      "kind": "arfima",
+      "par": 0.2,
+      "diurnal": true,
+      "b0": 2.158084760024431,
+      "thA": 8.289405735718523,
+      "thB": 8.396203219506937
+     },
+     "calibration": {
+      "distance": 4.656554907642366,
+      "sim_stats": {
+       "zero_frac": 0.6715428571428572,
+       "acf1": 0.4386681600985506,
+       "acf4": 0.2581481564216416,
+       "eta2_day": 0.21521735025279679,
+       "sd_log_nonzero": 0.8469358264886049
+      },
+      "ref_stats": {
+       "zero_frac": 0.6742857142857143,
+       "acf1": 0.5806311920020646,
+       "acf4": 0.1841897112545005,
+       "eta2_day": 0.15341308667914968,
+       "sd_log_nonzero": 0.9370279160002718
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 3.0572547912597656
+    },
+    "S4_diurnal_day_ARFIMA_d0.4": {
+     "reps": 10000,
+     "chunks": 10,
+     "thA": 8.289405735718523,
+     "thB": 8.394263518151988,
+     "b0": 1.842655541165177,
+     "all_zero_corpora": 5,
+     "coverage": {
+      "two_sided_95": {
+       "nominal": 0.95,
+       "coverage": 0.7075,
+       "mc_se": 0.004549107055236225,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9457283575292053,
+        0.9542716424707947
+       ],
+       "miss_low": 0.0882,
+       "miss_high": 0.2043,
+       "coverage_B": 0.707,
+       "median_rel_width": 1.5407244878375166,
+       "median_rel_upper": 1.9363541875705996
+      },
+      "upper_975": {
+       "nominal": 0.975,
+       "coverage": 0.7957,
+       "mc_se": 0.004031891739618017,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": null,
+       "miss_high": 0.2043,
+       "coverage_B": 0.7921,
+       "median_rel_width": null,
+       "median_rel_upper": 1.9363541875705996
+      },
+      "two_sided_975": {
+       "nominal": 0.975,
+       "coverage": 0.7944,
+       "mc_se": 0.004041393818968896,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9719400072099036,
+        0.9780599927900964
+       ],
+       "miss_low": 0.063,
+       "miss_high": 0.1426,
+       "coverage_B": 0.791,
+       "median_rel_width": 1.9996762265694983,
+       "median_rel_upper": 2.3529663159502294
+      },
+      "upper_9875": {
+       "nominal": 0.9875,
+       "coverage": 0.8574,
+       "mc_se": 0.003496644677401465,
+       "within_mc_of_nominal": false,
+       "mc_band_at_nominal": [
+        0.9853224323818089,
+        0.9896775676181911
+       ],
+       "miss_low": null,
+       "miss_high": 0.1426,
+       "coverage_B": 0.8529,
+       "median_rel_width": null,
+       "median_rel_upper": 2.3529663159502294
+      }
+     },
+     "params": {
+      "s_e": 1.0,
+      "w": 0.2,
+      "family": "ZC",
+      "name": "S4_diurnal_day_ARFIMA_d0.4",
+      "kind": "arfima",
+      "par": 0.4,
+      "diurnal": true,
+      "b0": 1.842655541165177,
+      "thA": 8.289405735718523,
+      "thB": 8.394263518151988
+     },
+     "calibration": {
+      "distance": 3.0267092639589044,
+      "sim_stats": {
+       "zero_frac": 0.6878285714285711,
+       "acf1": 0.45377531172369096,
+       "acf4": 0.22960177261183226,
+       "eta2_day": 0.1785084790321186,
+       "sd_log_nonzero": 0.882062080080629
+      },
+      "ref_stats": {
+       "zero_frac": 0.6742857142857143,
+       "acf1": 0.5806311920020646,
+       "acf4": 0.1841897112545005,
+       "eta2_day": 0.15341308667914968,
+       "sd_log_nonzero": 0.9370279160002718
+      },
+      "sims_per_point": 100
+     },
+     "seconds": 3.681967258453369
+    }
+   },
+   "calibration_note": "parameters as calibrated by C2 (c2_coverage_sim.json, ZC), not recalibrated"
+  }
+ },
+ "validation": {
+  "intrusion_replay/S0_iid": {
+   "channel": "intrusion_replay",
+   "scenario": "S0_iid",
+   "a2p": 0.8977,
+   "a2p_reps": 10000,
+   "c2": 0.906,
+   "c2_reps": 1500,
+   "diff": -0.008299999999999974,
+   "tolerance": 0.02279744723189441,
+   "z": 2.807033768343811,
+   "agree": true
+  },
+  "intrusion_replay/S1_diurnal_day_white": {
+   "channel": "intrusion_replay",
+   "scenario": "S1_diurnal_day_white",
+   "a2p": 0.9236,
+   "a2p_reps": 10000,
+   "c2": 0.934,
+   "c2_reps": 1500,
+   "diff": -0.010400000000000076,
+   "tolerance": 0.019478529762044453,
+   "z": 2.807033768343811,
+   "agree": true
+  },
+  "intrusion_replay/S2_diurnal_day_AR1": {
+   "channel": "intrusion_replay",
+   "scenario": "S2_diurnal_day_AR1",
+   "a2p": 0.8706,
+   "a2p_reps": 10000,
+   "c2": 0.8613333333333333,
+   "c2_reps": 1500,
+   "diff": 0.009266666666666756,
+   "tolerance": 0.026761360392108833,
+   "z": 2.807033768343811,
+   "agree": true
+  },
+  "intrusion_replay/S3_diurnal_day_ARFIMA_d0.2": {
+   "channel": "intrusion_replay",
+   "scenario": "S3_diurnal_day_ARFIMA_d0.2",
+   "a2p": 0.9361,
+   "a2p_reps": 10000,
+   "c2": 0.9486666666666667,
+   "c2_reps": 1500,
+   "diff": -0.012566666666666615,
+   "tolerance": 0.017405230232874817,
+   "z": 2.807033768343811,
+   "agree": true
+  },
+  "intrusion_replay/S4_diurnal_day_ARFIMA_d0.4": {
+   "channel": "intrusion_replay",
+   "scenario": "S4_diurnal_day_ARFIMA_d0.4",
+   "a2p": 0.8077,
+   "a2p_reps": 10000,
+   "c2": 0.8053333333333333,
+   "c2_reps": 1500,
+   "diff": 0.002366666666666628,
+   "tolerance": 0.030755463923016056,
+   "z": 2.807033768343811,
+   "agree": true
+  },
+  "helmet_replay/S0_iid": {
+   "channel": "helmet_replay",
+   "scenario": "S0_iid",
+   "a2p": 0.9104,
+   "a2p_reps": 10000,
+   "c2": 0.9153333333333333,
+   "c2_reps": 1500,
+   "diff": -0.004933333333333345,
+   "tolerance": 0.021711034479065378,
+   "z": 2.807033768343811,
+   "agree": true
+  },
+  "helmet_replay/S1_diurnal_day_white": {
+   "channel": "helmet_replay",
+   "scenario": "S1_diurnal_day_white",
+   "a2p": 0.9382,
+   "a2p_reps": 10000,
+   "c2": 0.9486666666666667,
+   "c2_reps": 1500,
+   "diff": -0.010466666666666624,
+   "tolerance": 0.01736362147993315,
+   "z": 2.807033768343811,
+   "agree": true
+  },
+  "helmet_replay/S2_diurnal_day_AR1": {
+   "channel": "helmet_replay",
+   "scenario": "S2_diurnal_day_AR1",
+   "a2p": 0.9039,
+   "a2p_reps": 10000,
+   "c2": 0.9073333333333333,
+   "c2_reps": 1500,
+   "diff": -0.0034333333333332883,
+   "tolerance": 0.02258563791647466,
+   "z": 2.807033768343811,
+   "agree": true
+  },
+  "helmet_replay/S3_diurnal_day_ARFIMA_d0.2": {
+   "channel": "helmet_replay",
+   "scenario": "S3_diurnal_day_ARFIMA_d0.2",
+   "a2p": 0.903,
+   "a2p_reps": 10000,
+   "c2": 0.9073333333333333,
+   "c2_reps": 1500,
+   "diff": -0.0043333333333333,
+   "tolerance": 0.02259830198937457,
+   "z": 2.807033768343811,
+   "agree": true
+  },
+  "helmet_replay/S4_diurnal_day_ARFIMA_d0.4": {
+   "channel": "helmet_replay",
+   "scenario": "S4_diurnal_day_ARFIMA_d0.4",
+   "a2p": 0.7075,
+   "a2p_reps": 10000,
+   "c2": 0.6993333333333334,
+   "c2_reps": 1500,
+   "diff": 0.008166666666666655,
+   "tolerance": 0.035603088515647856,
+   "z": 2.807033768343811,
+   "agree": true
+  }
+ },
+ "runtime_s": 169.4936168193817,
+ "guards": {
+  "workers": 1,
+  "priority": "belownormal",
+  "priority_set": true,
+  "blas_threads": "1",
+  "min_free_gb_required": 6.0,
+  "min_free_gb_seen": 11.049560546875,
+  "max_wall_s": 900.0
+ },
+ "args": {
+  "calib_csv": "<project>\\07_Resubmit3\\analysis\\a2p_site1_segments.csv",
+  "c2_json": "<project>\\07_Resubmit3\\analysis\\c2_coverage_sim.json",
+  "channels": [
+   "fall_replay",
+   "fall_replay_t0525",
+   "intrusion_live"
+  ],
+  "validate": [
+   "intrusion_replay",
+   "helmet_replay"
+  ],
+  "reps": 20000,
+  "reps_validate": 10000,
+  "chunk": 1000,
+  "calib_sims": 100,
+  "slot_min": 30,
+  "min_hours": 0.1,
+  "workers": 1,
+  "min_free_gb": 6.0,
+  "max_wall": 900.0,
+  "seed": 20261201,
+  "priority": "belownormal",
+  "out": "<project>\\07_Resubmit3\\analysis\\a2p_coverage_sim.json"
+ }
+}

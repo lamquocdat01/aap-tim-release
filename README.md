@@ -1,12 +1,12 @@
 # Asymmetric Evidence, Formalized: What a Deployment Can and Cannot Measure about a Multi-Channel Edge Camera Monitor — reproduction package
 
-Repository: **https://github.com/lamquocdat01/aap-tim-release** · tag **`tim-v3`** (earlier tags `tim-v1`, `tim-v2` are kept).
+Repository: **https://github.com/lamquocdat01/aap-tim-release** · tag **`tim-v4`** (earlier tags `tim-v1` to `tim-v3` are kept).
 
 Author: Dat Lam Quoc, FPT School of Business and Technology, FPT University, Ho Chi Minh City,
 Vietnam (ORCID 0009-0004-5432-9343).
 
 > **A GitHub URL is not a persistent identifier.** No DOI-backed archival copy of this package
-> exists at the time of submission. The tag `tim-v3` identifies the submitted commit.
+> exists at the time of submission. The tag `tim-v4` identifies the submitted commit.
 
 ## What the article is
 
@@ -25,6 +25,11 @@ scripts below from the files in this repository.
 | `scripts/make_sample_table.py`, `02_Manuscript/tables/sample_table.csv` | **tim-v3.** The in-situ sample table (segments by view, time of day and clock stratum) |
 | `scripts/render_silhouette.py` | **tim-v3.** Code only: how in-situ alert frames were reduced to convex-hull masks. No frame, video or mask from the residence is included |
 | `scripts/requirements*.txt` | pinned environments for the checks and the figures |
+| `02_Analysis_v4/analysis/` | **tim-v4.** Day-cluster intervals, simulated coverage, dependence, design effect, paired zero-count test, live/replay slack, and the site-2 pipeline (`c5`-`c7`) with the site-1 outputs |
+| `02_Analysis_v4/site2/` | **tim-v4.** Site-2 counts per numbered day (`release_day_table.csv`), the script that rebuilds the rates and ratios from them, and aggregated outputs |
+| `02_Analysis_v4/theory/` | **tim-v4.** Every new number (`*_numbers.tex`) and table body the article and supplement print |
+| `02_Analysis_v4/FREEZE_STATUS.md` | **tim-v4.** The code hashes frozen before site-2 unblinding, and which released file carries each |
+| `01_Measurement/site2_registration/` | **tim-v4.** The site-2 registration and three addenda, byte-identical to the hashed files (in Vietnamese) |
 | `01_Measurement/generated_counts.json` | every counted quantity, as emitted by the counter |
 | `01_Measurement/PREREGISTERED_*.md` + `.sha256` | all pre-registrations, byte-identical to the hashed files |
 | `01_Measurement/runs/` | per-segment alert tables and per-run metadata including the operating point; **no images** |
@@ -43,7 +48,12 @@ scripts below from the files in this repository.
   reader; everything after it can.
 - **No third-party corpora or annotations.** They are used under their own licences and linked,
   not mirrored (GMDCSA24 CC BY 4.0; FURG Fire CC0-1.0; OmniFall annotations CC BY-NC-SA 4.0).
-- **No identifiers of the recording device, the camera or the home network** (see `REDACTIONS.md`).
+- **No identifiers of the recording device, the camera or the home network** (see `REDACTIONS.md`), with one exception: the
+  site-2 registration is released unaltered and names the camera model and its private LAN address.
+- **No per-segment data of site 2.** The tag holds counts per numbered day, without dates or segment times. The
+  split by processing level, the segment bootstrap, the whole-stream episode rates and the autocorrelation check are
+  therefore given as aggregated results only, and the `c5`-`c7` scripts cannot be rerun from this repository.
+  Segment names inside their `--self-test` code are invented.
 
 ## Reproducing every theory number (tim-v3)
 
@@ -57,6 +67,22 @@ It reruns every check, stops on the first failure, and writes `scripts/theory_ch
 Compare its `macros` with the released file key by key; it also checks that the keys of the
 earlier checkpoint (`theory_numbers.cpalpha1.json`) did not move. The measurement tree is found
 at `01_Measurement/` (override with `AAP_MEAS`).
+
+## Reproducing the tim-v4 analysis
+
+```
+.venv/Scripts/python -m pip install -r scripts/requirements_v4.txt      # numpy 1.26.4, scipy
+.venv/Scripts/python 02_Analysis_v4/site2/rebuild_from_day_table.py
+.venv/Scripts/python 02_Analysis_v4/analysis/a2p_rebuild.py
+.venv/Scripts/python 02_Analysis_v4/analysis/b4_a0_slack.py
+.venv/Scripts/python 02_Analysis_v4/analysis/g4_episode_gap.py
+.venv/Scripts/python 02_Analysis_v4/analysis/c1_paired_zero.py
+.venv/Scripts/python 02_Analysis_v4/analysis/c3_design_effect.py
+```
+
+The first command rebuilds the site-2 alert rates and the live/replay ratios, with intervals, and compares them with
+`theory/site2_numbers.tex`. The others rewrite the site-1 JSON files from `01_Measurement/`; compare them with the released ones,
+ignoring time stamps, paths, and the input hashes of redacted files.
 
 ## Reproducing every counted quantity
 
@@ -108,4 +134,4 @@ One caveat, stated rather than left to be discovered: 13 pre-registrations carry
 
 ## Reproduction check of the theory numbers (tim-v3)
 
-See `C7_REPORT_alpha.md` in the author's package; summary appended at tagging time.
+All macros of `theory_numbers.json` were reproduced in a clean virtual environment before the tag was set.

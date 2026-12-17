@@ -1,0 +1,4 @@
+# ADD3 section 8 amendment D11 (author decision 2026-12-13 22:10), hashed 2026-12-13T22:11:26+07:00, after ADD3 (21:19:35) and BEFORE detect / author sample; replaces ref_agree_site2.py 'author' for the 50-clip check
+06322344243eee3b610c6c7cccca598ed36966efa5daf553df6b714e3f2227f9 *07_Resubmit3/analysis/author_ir_sample.py
+e966d34aed7d731b98fe546bd85266931a5ece625ff3ed095e01c21bbbca1416 *07_Resubmit3/c4_labeling/build_author_tool.py
+df2950f4e182b969d2edb8003f0e983b1885e1108998950dad1283e9b50b1786 *07_Resubmit3/c4_labeling/author_check_tool_template.html
